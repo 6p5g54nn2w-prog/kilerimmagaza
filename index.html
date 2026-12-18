@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KİLERİM MAĞAZA — Sırasız Alışveriş</title>
+  <style>
+    :root {
+      --forest: #224B18;
+      --forest-dark: #183610;
+      --forest-soft: #EEF4EB;
+      --brand: #F27A1A;
+      --brand-dark: #D9660B;
+      --brand-soft: #FFF4EB;
+      --bg: #F5F6F7;
+      --surface: #FFFFFF;
+      --line: #E5E7EB;
+      --line-soft: #F0F1F3;
+      --ink: #1F2328;
+      --ink-body: #374151;
+      --muted: #6B7280;
+      --ok: #0F9D58;
+      --ok-dark: #0A703D;
+      --ok-bg: #ECF8F1;
+      --ok-border: #C2E8D2;
+      --warn: #D98A00;
+      --warn-dark: #9A6100;
+      --warn-bg: #FFF8E6;
+      --warn-border: #F2D89B;
+      --risk: #DC2626;
+      --risk-dark: #A61B1B;
+      --risk-bg: #FEF2F2;
+      --risk-border: #F5C2C2;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.09);
+      --shadow-lg: 0 18px 46px rgba(16, 24, 40, 0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 14px; }
+
+    /* Utility bar */
+    .utility-bar { background: var(--forest-dark); color: rgba(255,255,255,0.88); font-size: 11px; }
+    .utility-inner { height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .utility-links { display: flex; align-items: center; gap: 16px; }
+    .utility-btn { background: none; border: none; padding: 0; font-size: 11px; color: rgba(255,255,255,0.88); }
+    .utility-btn:hover { color: #fff; text-decoration: underline; }
+    .utility-btn.hi { color: #FFB372; font-weight: 600; }
+
+    /* Sticky Header */
+    header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .header-main { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; }
+    .brand-logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 10px; background: #F4F9EE; border: 1px solid #DFECD3; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 700; letter-spacing: 0.03em; color: #111; }
+    .brand-sub { font-family: Georgia, "Times New Roman", serif; font-size: 10.5px; color: var(--forest); margin-top: 2px; letter-spacing: 0.02em; }
+
+    .search-wrap { flex: 1; max-width: 580px; position: relative; }
+    .search-input { width: 100%; height: 42px; padding: 0 76px 0 16px; border-radius: 8px; border: 1.5px solid #E5E7EB; background: #F4F5F6; font-size: 13px; color: var(--ink); outline: none; transition: 0.15s; }
+    .search-input:focus { background: #fff; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(242,122,26,0.12); }
+    .search-clear { position: absolute; right: 42px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #999; font-size: 14px; padding: 4px 6px; display: none; }
+    .search-clear.show { display: block; }
+    .search-icon-btn { position: absolute; right: 0; top: 0; bottom: 0; width: 42px; background: none; border: none; color: var(--brand); display: flex; align-items: center; justify-content: center; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .h-btn { background: none; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); padding: 7px 10px; border-radius: 8px; white-space: nowrap; transition: 0.15s; }
+    .h-btn:hover { color: var(--brand); background: #F8F9FA; }
+    .h-btn-ai { background: var(--forest-soft); border-color: #CFE0C6; color: var(--forest); }
+    .h-btn-ai:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-brand { background: var(--brand); color: #fff; }
+    .badge-soft { background: #FFE6D1; color: var(--brand-dark); }
+
+    /* Category tabs */
+    .cat-bar { border-top: 1px solid var(--line-soft); background: #fff; }
+    .cat-scroll { display: flex; align-items: center; gap: 18px; height: 40px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-tab { background: none; border: none; border-bottom: 2px solid transparent; height: 100%; padding: 0 2px; font-size: 13px; font-weight: 500; color: var(--ink-body); white-space: nowrap; transition: 0.14s; }
+    .cat-tab:hover { color: var(--brand); }
+    .cat-tab.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 700; }
+
+    /* Main catalog */
+    .main-wrap { padding: 14px 0 84px; }
+    .quick-strip { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow-sm); }
+    .quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; }
+    .q-pill { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 600; color: var(--ink-body); transition: 0.14s; }
+    .q-pill.g { border-color: var(--ok-border); color: var(--ok-dark); }
+    .q-pill.y { border-color: var(--warn-border); color: var(--warn-dark); }
+    .q-pill.r { border-color: var(--risk-border); color: var(--risk-dark); }
+    .q-pill.active-all { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .q-pill.active-g { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-pill.active-y { background: var(--warn); border-color: var(--warn); color: #fff; }
+    .q-pill.active-r { background: var(--risk); border-color: var(--risk); color: #fff; }
+
+    .shop-layout { display: flex; gap: 16px; align-items: flex-start; }
+    .sidebar { width: 230px; flex-shrink: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; position: sticky; top: 122px; max-height: calc(100vh - 138px); overflow-y: auto; box-shadow: var(--shadow-sm); }
+    .side-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .side-head h2 { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .link-btn { background: none; border: none; padding: 0; font-size: 11px; color: var(--brand); font-weight: 600; }
+    .link-btn:hover { text-decoration: underline; }
+    .side-section { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+    .side-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .chk-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 6px; cursor: pointer; }
+    .chk-left { display: flex; align-items: center; gap: 7px; }
+    .chk-cnt { font-size: 11px; color: #9CA3AF; }
+    .mini-bar { height: 6px; border-radius: 99px; background: #EEE; overflow: hidden; display: flex; margin-top: 10px; }
+    .mini-bar div { height: 100%; transition: width 0.2s; }
+    .side-cat-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .side-cat-btn { width: 100%; background: none; border: none; display: flex; align-items: center; justify-content: space-between; text-align: left; font-size: 12px; color: var(--ink-body); padding: 6px 8px; border-radius: 6px; }
+    .side-cat-btn:hover { background: #F4F5F6; }
+    .side-cat-btn.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+    .side-cta { width: 100%; padding: 9px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+    .side-cta-forest { background: var(--forest); border: 1px solid var(--forest); color: #fff; }
+    .side-cta-forest:hover { background: var(--forest-dark); }
+    .side-cta-brand { background: #fff; border: 1px solid var(--brand); color: var(--brand); }
+    .side-cta-brand:hover { background: var(--brand-soft); }
+    .side-cta-plain { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+    .side-cta-plain:hover { background: #F7F7F7; }
+
+    /* Product grid */
+    .catalog { flex: 1; min-width: 0; }
+    .result-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .result-title { font-size: 15px; color: var(--ink); }
+    .result-title span { color: var(--muted); font-size: 13px; margin-left: 4px; font-weight: 400; }
+    .sort-select { height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line); background: #fff; font-size: 12px; color: var(--ink); outline: none; }
+    .sort-select:focus { border-color: var(--brand); }
+
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s; box-shadow: var(--shadow-sm); }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #D1D5DB; }
+    .card-thumb { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #F3F4F6; border-bottom: 1px solid #F0F1F3; cursor: pointer; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.28s ease; }
+    .card:hover .card-thumb img { transform: scale(1.06); }
+    .status-tag { position: absolute; top: 8px; left: 8px; padding: 3px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0.02em; box-shadow: 0 2px 5px rgba(0,0,0,0.18); }
+    .st-g { background: var(--ok); }
+    .st-y { background: var(--warn); }
+    .st-r { background: var(--risk); }
+    .gram-tag { position: absolute; bottom: 7px; right: 7px; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.92); color: #222; font-size: 10px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    .code-tag { position: absolute; bottom: 7px; left: 7px; padding: 2px 6px; border-radius: 5px; background: rgba(0,0,0,0.58); color: #fff; font-size: 9px; font-family: ui-monospace, Menlo, monospace; }
+    .fav-btn { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.96); border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #777; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.14s; }
+    .fav-btn.is-fav { color: var(--brand); }
+    .card-body { padding: 10px 10px 6px; cursor: pointer; }
+    .card-cat { font-size: 10.5px; font-weight: 700; color: var(--forest); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.02em; }
+    .card-name { margin: 3px 0 0; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.32; min-height: 34px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-name:hover { color: var(--brand); }
+    .card-macros { display: flex; gap: 6px; margin-top: 6px; font-size: 10.5px; color: #555; flex-wrap: wrap; }
+    .macro-chip { background: #F4F5F6; border-radius: 4px; padding: 2px 5px; font-weight: 600; }
+    .card-note { margin: 5px 0 0; font-size: 11px; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-foot { padding: 6px 10px 10px; }
+    .add-btn { width: 100%; height: 34px; border-radius: 7px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand); font-size: 12px; font-weight: 700; transition: 0.14s; }
+    .add-btn:hover { background: var(--brand); color: #fff; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--brand); border-radius: 7px; height: 34px; overflow: hidden; }
+    .stepper button { width: 34px; height: 100%; border: none; background: var(--brand-soft); color: var(--brand); font-size: 16px; font-weight: 700; }
+    .stepper button:hover { background: var(--brand); color: #fff; }
+    .stepper span { font-size: 13px; font-weight: 700; color: var(--ink); }
+
+    /* Product Detail Full Page View */
+    .pdp-wrap { padding: 14px 0 84px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .back-btn { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+    .back-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .pdp-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; box-shadow: var(--shadow-sm); display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 28px; }
+    .pdp-media { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-soft); background: #F3F4F6; aspect-ratio: 1 / 1; }
+    .pdp-media img { width: 100%; height: 100%; object-fit: cover; }
+    .pdp-info h1 { margin: 6px 0 10px; font-size: 26px; line-height: 1.2; color: var(--ink); }
+    .pdp-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid transparent; }
+    .pill-g { background: var(--ok-bg); color: var(--ok-dark); border-color: var(--ok-border); }
+    .pill-y { background: var(--warn-bg); color: var(--warn-dark); border-color: var(--warn-border); }
+    .pill-r { background: var(--risk-bg); color: var(--risk-dark); border-color: var(--risk-border); }
+    .pdp-note { background: #F8F9FA; border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+    .pdp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .qty-box { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 8px; height: 42px; overflow: hidden; }
+    .qty-box button { width: 38px; height: 100%; border: none; background: #F5F6F7; font-size: 18px; font-weight: 700; color: var(--ink); }
+    .qty-box button:hover { background: #E9EBEE; }
+    .qty-box span { width: 40px; text-align: center; font-weight: 700; font-size: 14px; }
+    .btn-primary { padding: 10px 22px; height: 42px; border-radius: 8px; border: none; background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 700; transition: 0.14s; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-forest { padding: 9px 16px; border-radius: 8px; border: none; background: var(--forest); color: #fff; font-size: 12.5px; font-weight: 700; }
+    .btn-forest:hover { background: var(--forest-dark); }
+    .btn-outline { padding: 10px 16px; height: 42px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* Nutrition table */
+    .nutr-box { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+    .nutr-head { background: var(--forest-soft); color: var(--forest-dark); padding: 10px 14px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .nutr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nutr-cell { padding: 11px 12px; border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); }
+    .nutr-cell:nth-child(4n) { border-right: none; }
+    .nutr-label { font-size: 11px; color: var(--muted); }
+    .nutr-val { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .nutr-bar-wrap { padding: 12px 14px; border-top: 1px solid var(--line-soft); background: #FCFCFD; }
+    .nutr-bar { height: 10px; border-radius: 99px; overflow: hidden; display: flex; background: #EAECEE; margin: 6px 0 8px; }
+    .nutr-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #555; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Pairings section */
+    .pair-section { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow-sm); }
+    .pair-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .pair-head h2 { margin: 0; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .ai-tag { background: var(--forest); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; letter-spacing: 0.03em; }
+    .pair-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .pair-card { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .pair-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: pointer; }
+    .pair-body { padding: 9px; }
+    .pair-reason { font-size: 10.5px; color: var(--forest); font-weight: 600; margin-bottom: 3px; }
+    .pair-name { font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.3; }
+    .pair-name:hover { color: var(--brand); }
+
+    /* Floating KilerAsistan Button & Drawer */
+    .ai-fab { position: fixed; right: 18px; bottom: 18px; z-index: 45; height: 52px; padding: 0 18px; border-radius: 99px; border: 2px solid #fff; background: linear-gradient(135deg, var(--forest), #2F6A21); color: #fff; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 26px rgba(24,54,16,0.34); transition: transform 0.16s; }
+    .ai-fab:hover { transform: translateY(-2px) scale(1.02); }
+    .ai-pulse { width: 9px; height: 9px; border-radius: 50%; background: #7DF09E; box-shadow: 0 0 0 4px rgba(125,240,158,0.28); }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.46); }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 61; width: 100%; max-width: 420px; background: #fff; box-shadow: -8px 0 32px rgba(0,0,0,0.18); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.24s ease; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-head.ai-head { background: var(--forest); color: #fff; border-bottom: none; }
+    .drawer-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .close-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: inherit; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .close-x:hover { background: rgba(127,127,127,0.18); }
+
+    .ai-prompts { padding: 10px 14px; background: #F5F8F3; border-bottom: 1px solid #DFECD3; }
+    .ai-prompts-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--forest); margin-bottom: 7px; }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ai-chip { background: #fff; border: 1px solid #C9DDC0; color: var(--forest-dark); border-radius: 99px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; text-align: left; transition: 0.14s; }
+    .ai-chip:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+    .ai-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: #FAFAFA; }
+    .msg { max-width: 92%; padding: 10px 12px; border-radius: 12px; font-size: 12.8px; line-height: 1.48; }
+    .msg-user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-ai { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; box-shadow: var(--shadow-sm); width: 96%; }
+    .ai-rec-list { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+    .ai-rec-item { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px; background: #FCFCFD; }
+    .ai-rec-item img { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
+    .ai-rec-info { flex: 1; min-width: 0; }
+    .ai-rec-name { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .ai-rec-sub { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .ai-mini-add { padding: 5px 9px; border-radius: 6px; border: 1px solid var(--brand); background: #fff; color: var(--brand); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .ai-mini-add:hover { background: var(--brand); color: #fff; }
+    .ai-add-all { width: 100%; margin-top: 9px; padding: 8px 12px; border-radius: 7px; border: none; background: var(--brand); color: #fff; font-size: 12px; font-weight: 700; }
+    .ai-add-all:hover { background: var(--brand-dark); }
+
+    .ai-input-bar { padding: 10px 12px; border-top: 1px solid var(--line); background: #fff; display: flex; gap: 8px; }
+    .ai-input { flex: 1; height: 40px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--line); font-size: 13px; outline: none; }
+    .ai-input:focus { border-color: var(--forest); }
+    .ai-send { height: 40px; padding: 0 16px; border-radius: 8px; border: none; background: var(--forest); color: #fff; font-size: 13px; font-weight: 700; }
+
+    /* Cart */
+    .cart-bal { padding: 11px 16px; background: #FAFAFA; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .cart-bal-bar { height: 8px; border-radius: 99px; background: #E6E6E6; overflow: hidden; display: flex; margin-top: 6px; }
+    .cart-list { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .cart-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+    .cart-row img { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+    .cart-foot { padding: 14px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+
+    /* Modals */
+    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal { background: #fff; border: 1px solid var(--line); border-radius: 12px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); position: relative; }
+    .modal-lg { max-width: 840px; }
+    .modal-sm { max-width: 390px; padding: 26px; text-align: center; }
+    .modal-head { position: sticky; top: 0; z-index: 2; background: #fff; padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .modal-head p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    .modal-body { padding: 18px; }
+    .demo-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+    .demo-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .demo-item-btn { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 9px 10px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .demo-item-btn.active { border-color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+    .scanner-shell { background: #1F2328; color: #fff; border-radius: 10px; padding: 14px; }
+    .scanner-screen { position: relative; height: 96px; border-radius: 7px; border: 1px dashed rgba(255,255,255,0.28); background: rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px; }
+    .scan-laser { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: scan 1.5s ease-in-out infinite; }
+    @keyframes scan { 0% { top: 10%; } 50% { top: 86%; } 100% { top: 10%; } }
+    .scanner-card { background: #fff; color: var(--ink); border-radius: 7px; padding: 14px; font-size: 12px; line-height: 1.45; }
+
+    .empty { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 60px 16px; text-align: center; }
+    .load-more-wrap { margin-top: 24px; text-align: center; }
+    .load-more-btn { padding: 10px 30px; border-radius: 8px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand); font-size: 13px; font-weight: 700; }
+    .load-more-btn:hover { background: var(--brand); color: #fff; }
+    footer { background: #fff; border-top: 1px solid var(--line); padding: 18px 0; font-size: 11px; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 90; background: #1F2328; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.24); opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+    .mobile-only { display: none; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 980px) {
+      .sidebar { display: none; }
+      .mobile-only { display: inline-flex; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pdp-card { grid-template-columns: 1fr; gap: 18px; }
+      .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .utility-bar { display: none; }
+      .header-main { flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-name { font-size: 14px; }
+      .search-wrap { order: 3; max-width: 100%; width: 100%; flex-basis: 100%; }
+      .search-input { height: 39px; }
+      .h-label { display: none; }
+      .h-btn { padding: 7px 8px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .card-name { font-size: 12.5px; }
+      .nutr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nutr-cell:nth-child(4n) { border-right: 1px solid var(--line-soft); }
+      .nutr-cell:nth-child(2n) { border-right: none; }
+      .pdp-card { padding: 14px; }
+      .pdp-info h1 { font-size: 21px; }
+      .drawer { max-width: 100%; }
+      .ai-fab { right: 12px; bottom: 12px; height: 46px; padding: 0 14px; font-size: 12.5px; }
+      .demo-items { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Sırasız, Şeffaf ve Dengeli Mahalle Kileri</span>
+      <div class="utility-links">
+        <button type="button" class="utility-btn" id="openGuideTop">DSÖ V2.0 Filtre Rehberi</button>
+        <button type="button" class="utility-btn" id="openAboutTop">Nasıl Çalışır? / Ekip</button>
+        <button type="button" class="utility-btn hi" id="openDemoTop">Karekod &amp; Sesli Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-main">
+      <!-- Kullanıcının gönderdiği logo birebir vektör çizim -->
+      <a href="#magaza" id="logoReset" class="brand-logo" aria-label="Kilerim Mağaza Ana Sayfa">
+        <div class="brand-mark">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M22 23V18C22 12.5 26.5 8 32 8C37.5 8 42 12.5 42 18V23" stroke="#224B18" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M13 24C13 20.686 15.686 18 19 18H45C48.314 18 51 20.686 51 24L54 47C54.6 52.2 50.5 56.5 45.2 56.5H18.8C13.5 56.5 9.4 52.2 10 47L13 24Z" fill="#224B18"/>
+            <path d="M22 29C22 36.2 26.5 41.5 32 41.5C37.5 41.5 42 36.2 42 29" stroke="#F4F9EE" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">KİLERİM MAĞAZA</span>
+          <span class="brand-sub">Sırasız Alışveriş</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="text" placeholder="Ürün, kategori veya özellik ara (ör: protein, yulaf, zeytinyağı)..." />
+        <button id="clearSearchBtn" class="search-clear" type="button" title="Temizle">✕</button>
+        <button id="searchBtn" class="search-icon-btn" type="button" aria-label="Ara">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="h-btn h-btn-ai" id="openAiBtn" title="KilerAsistan">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          </svg>
+          <span class="h-label">KilerAsistan</span>
+        </button>
+        <button type="button" class="h-btn" id="openDemoBtn" title="Karekod Demo">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/>
+          </svg>
+          <span class="h-label">Karekod</span>
+        </button>
+        <button type="button" class="h-btn" id="favToggleBtn" title="Favorilerim">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="h-label">Favoriler</span>
+          <span id="favBadge" class="badge badge-soft hidden">0</span>
+        </button>
+        <button type="button" class="h-btn" id="openCartBtn" title="Sepetim">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="h-label">Sepetim</span>
+          <span id="cartBadge" class="badge badge-brand">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cat-bar">
+      <div id="catTabs" class="container cat-scroll"></div>
+    </div>
+  </header>
+
+  <!-- MAĞAZA KATALOG GÖRÜNÜMÜ -->
+  <main id="catalogView" class="container main-wrap">
+    <div class="quick-strip">
+      <div class="quick-group">
+        <strong style="color:#1F2328">Sağlık Filtresi:</strong>
+        <button type="button" class="q-pill active-all" data-qs="all">Tümü</button>
+        <button type="button" class="q-pill g" data-qs="g">● Yeşil · Günlük</button>
+        <button type="button" class="q-pill y" data-qs="y">● Sarı · Dikkat</button>
+        <button type="button" class="q-pill r" data-qs="r">● Kırmızı · Yüksek Risk</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B7280">
+        <button type="button" id="mobileFilterBtn" class="mobile-only q-pill" style="font-weight:700">Filtreler</button>
+        <button type="button" id="quickAiBtn" class="q-pill" style="border-color:#CFE0C6;background:#F4F9EE;color:var(--forest)">✦ Ne alsam? KilerAsistan’a Sor</button>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="sidebar">
+        <div class="side-head">
+          <h2>Filtreler</h2>
+          <button type="button" class="link-btn" id="clearAllFilters">Temizle</button>
+        </div>
+
+        <div class="side-section">
+          <div class="side-title">DSÖ Sağlık Sınıfı</div>
+          <label class="chk-row"><span class="chk-left"><input type="checkbox" class="status-chk" value="g" /> <span style="color:var(--ok-dark);font-weight:700">Yeşil (Günlük)</span></span><span id="cntG" class="chk-cnt">0</span></label>
+          <label class="chk-row"><span class="chk-left"><input type="checkbox" class="status-chk" value="y" /> <span style="color:var(--warn-dark);font-weight:700">Sarı (Dikkat)</span></span><span id="cntY" class="chk-cnt">0</span></label>
+          <label class="chk-row"><span class="chk-left"><input type="checkbox" class="status-chk" value="r" /> <span style="color:var(--risk-dark);font-weight:700">Kırmızı (Uyarı)</span></span><span id="cntR" class="chk-cnt">0</span></label>
+          <div class="mini-bar">
+            <div id="miniBarG" style="background:var(--ok);width:0%"></div>
+            <div id="miniBarY" style="background:var(--warn);width:0%"></div>
+            <div id="miniBarR" style="background:var(--risk);width:0%"></div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="side-title">Kategoriler</div>
+          <div id="sidebarCategories" class="side-cat-list"></div>
+        </div>
+
+        <button type="button" id="sidebarAiBtn" class="side-cta side-cta-forest">✦ KilerAsistan ile Öneri Al</button>
+        <button type="button" id="sidebarDemoBtn" class="side-cta side-cta-brand">Karekod &amp; Sesli Demo</button>
+        <button type="button" id="sidebarGuideBtn" class="side-cta side-cta-plain">Filtre Kuralları (V2.0)</button>
+      </aside>
+
+      <section class="catalog">
+        <div class="result-bar">
+          <div class="result-title"><strong id="resultTitle">Tüm Ürünler</strong> <span id="resultCount"></span></div>
+          <select id="sortSelect" class="sort-select" aria-label="Sırala">
+            <option value="id">Önerilen (Katalog No)</option>
+            <option value="green-first">Önce Yeşil (Sağlıklı)</option>
+            <option value="red-first">Önce Kırmızı (Yüksek Risk)</option>
+            <option value="protein">En Yüksek Protein</option>
+            <option value="sugar-low">En Düşük Şeker</option>
+            <option value="name">İsme Göre (A-Z)</option>
+          </select>
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+
+        <div id="emptyState" class="empty hidden">
+          <h3 style="margin:0 0 6px;font-size:16px">Aradığınız kriterlere uygun ürün bulunamadı</h3>
+          <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)">Filtreleri temizleyip tüm ürünleri yeniden inceleyebilirsiniz.</p>
+          <button type="button" id="emptyResetBtn" class="btn-primary">Tüm Ürünleri Göster</button>
+        </div>
+
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button type="button" id="loadMoreBtn" class="load-more-btn">Daha Fazla Ürün Göster</button>
+          <div id="loadMoreHint" style="margin-top:6px;font-size:11px;color:var(--muted)"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ÜRÜN DETAY SAYFASI (Adına veya Resmine Tıklanınca Açılır) -->
+  <section id="pdpView" class="container pdp-wrap hidden"></section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="max-width:860px;line-height:1.5">
+        <strong>Şeffaflık Notu:</strong> Bu sınıflandırma DSÖ ilkelerinden esinlenen Kilerim Mağaza içi pratik filtrelemesidir; resmi DSÖ sınıflandırması, tıbbi öneri veya ürün sertifikasyonu değildir. Ürün detayındaki besin değerleri 100 g / 100 ml başına yaklaşık referans değerlerdir; satın alırken ürün etiketini kontrol ediniz.
+      </div>
+      <div>© 2026 KİLERİM MAĞAZA · Sırasız Alışveriş</div>
+    </div>
+  </footer>
+
+  <!-- Yüzen KilerAsistan Butonu -->
+  <button type="button" id="aiFab" class="ai-fab" aria-label="KilerAsistan aç">
+    <span class="ai-pulse"></span>
+    <span>KilerAsistan</span>
+  </button>
+
+  <!-- KilerAsistan Çekmecesi -->
+  <div id="aiBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="aiDrawer" class="drawer" aria-label="KilerAsistan Sohbet Paneli">
+    <div class="drawer-head ai-head">
+      <div>
+        <h3>✦ KilerAsistan</h3>
+        <div style="font-size:11px;opacity:0.86">Akıllı ürün, besin ve eşleşme önerileri</div>
+      </div>
+      <button type="button" id="closeAiBtn" class="close-x" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="ai-prompts">
+      <div class="ai-prompts-top">
+        <span>Sizin için seçilen sorular</span>
+        <button type="button" id="refreshAiPrompts" class="link-btn" style="color:var(--forest)">↻ Farklı Sorular</button>
+      </div>
+      <div id="aiChips" class="ai-chips"></div>
+    </div>
+
+    <div id="aiMessages" class="ai-messages"></div>
+
+    <form id="aiForm" class="ai-input-bar">
+      <input id="aiInput" class="ai-input" type="text" placeholder="Örn: Yüksek proteinli kahvaltılık öner..." autocomplete="off" />
+      <button type="submit" class="ai-send">Sor</button>
+    </form>
+  </aside>
+
+  <!-- Karekod & Sesli Demo Modal -->
+  <div id="demoModal" class="backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3>Karekod &amp; Sesli Komut Demosu</h3>
+          <p>Proje raporundaki 10 paketli test ürünü (7 Güvenli / 3 Riskli)</p>
+        </div>
+        <button type="button" id="closeDemoModal" class="close-x">✕</button>
+      </div>
+      <div class="modal-body demo-grid">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <button type="button" id="voiceBtn" class="btn-primary" style="height:36px;padding:0 14px;font-size:12px">Sesli Komut Başlat</button>
+            <button type="button" id="randomScanBtn" class="q-pill" style="border-radius:7px">Rastgele Ürün Okut</button>
+          </div>
+          <div id="voiceMsg" style="font-size:11px;color:var(--muted)">Bir ürün seçin veya sesle söyleyin (ör: “Yulaf ezmesi”, “Gazlı içecek”).</div>
+          <div id="demoList" class="demo-items"></div>
+        </div>
+        <div class="scanner-shell">
+          <div class="scanner-screen">
+            <div id="demoScanLine" class="scan-laser hidden"></div>
+            <div id="demoCodeBadge" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:0.14em">KOD: 01</div>
+            <div style="font-size:10px;opacity:0.65;margin-top:4px">Anlık İçerik Kontrolü</div>
+          </div>
+          <div id="demoResultCard" class="scanner-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bilgi Modal -->
+  <div id="infoModal" class="backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="infoTitle"></h3>
+        <button type="button" id="closeInfoModal" class="close-x">✕</button>
+      </div>
+      <div id="infoBody" class="modal-body" style="font-size:13px;line-height:1.58"></div>
+    </div>
+  </div>
+
+  <!-- Mobil Filtre Modal -->
+  <div id="mobileCatModal" class="backdrop hidden">
+    <div class="modal modal-sm" style="text-align:left;padding:0">
+      <div class="modal-head"><h3>Kategori Seç</h3><button type="button" id="closeMobileCat" class="close-x">✕</button></div>
+      <div id="mobileCatBody" class="modal-body" style="display:flex;flex-direction:column;gap:4px;max-height:65vh;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- Sepet Çekmecesi -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="cartDrawer" class="drawer" style="max-width:390px">
+    <div class="drawer-head">
+      <div>
+        <h3>Sepetim</h3>
+        <div id="cartSub" style="font-size:11px;color:var(--muted)">0 ürün</div>
+      </div>
+      <button type="button" id="closeCartBtn" class="close-x">✕</button>
+    </div>
+    <div id="cartBalanceWrap" class="cart-bal hidden">
+      <div style="display:flex;justify-content:space-between;font-weight:700">
+        <span>Sepet Sağlık Dengesi</span>
+        <span id="cartBalText" style="color:var(--muted)"></span>
+      </div>
+      <div class="cart-bal-bar">
+        <div id="cBarG" style="background:var(--ok);width:0%"></div>
+        <div id="cBarY" style="background:var(--warn);width:0%"></div>
+        <div id="cBarR" style="background:var(--risk);width:0%"></div>
+      </div>
+      <div id="cartWarnMsg" class="hidden" style="color:var(--risk-dark);margin-top:6px;font-weight:600"></div>
+    </div>
+    <div id="cartList" class="cart-list"></div>
+    <div class="cart-foot">
+      <button type="button" id="checkoutBtn" class="btn-primary" style="width:100%">Siparişi Onayla (Teslimat Penceresi)</button>
+      <button type="button" id="clearCartBtn" class="link-btn" style="padding:4px;color:var(--muted)">Sepeti Boşalt</button>
+    </div>
+  </aside>
+
+  <!-- Sipariş Onay Modal -->
+  <div id="orderModal" class="backdrop hidden">
+    <div class="modal modal-sm">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">✓</div>
+      <h3 style="margin:0 0 6px;font-size:18px;color:var(--ink)">Siparişiniz Alındı</h3>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted)">Kasa sırası beklemeden teslimat penceresinden teslim alabilirsiniz.</p>
+      <div style="background:#F5F6F7;border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:16px">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)">Teslimat Sıra No</div>
+        <div id="orderNo" style="font-size:32px;font-weight:800;color:var(--forest);margin-top:2px">KM-104</div>
+        <div id="orderNote" style="font-size:11.5px;color:var(--muted);margin-top:4px"></div>
+      </div>
+      <button type="button" id="closeOrderModal" class="btn-primary" style="width:100%">Tamam</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Kategori -> Gerçek fotoğraf dosyası (images/ klasörü)
+    const CAT_IMG = {
+      'Tahıllar & Ekmek': 'images/tahil.jpg',
+      'Süt & Peynir': 'images/sut.jpg',
+      'Bakliyat': 'images/bakliyat.jpg',
+      'Et, Balık & Yumurta': 'images/balik.jpg',
+      'Sebze & Meyve': 'images/sebze.jpg',
+      'Yağ & Zeytin': 'images/zeytinyagi.jpg',
+      'Kuruyemiş': 'images/kuruyemis.jpg',
+      'Atıştırmalık': 'images/cikolata.jpg',
+      'İçecekler': 'images/cay.jpg',
+      'Kahvaltılık': 'images/bal.jpg',
+      'Konserve & Sos': 'images/salca.jpg',
+      'Baharat & Çeşni': 'images/baharat.jpg',
+      'Fırın & Pastane': 'images/simit.jpg',
+      'Sporcu & Özel': 'images/sporcu.jpg',
+    };
+
+    // Ürün adına göre özel gerçek fotoğraf eşleştirme
+    function getProductImg(name, cat) {
+      const s = name.toLocaleLowerCase('tr-TR');
+      if (s.includes('yulaf') || s.includes('müsli') || s.includes('granola')) return 'images/yulaf.jpg';
+      if (s.includes('makarna')) return 'images/makarna.jpg';
+      if (s.includes('ekşi maya')) return 'images/ekmek.jpg';
+      if (s.includes('ekmek') || s.includes('lavaş') || s.includes('galeta') || s.includes('wasa')) return 'images/tahil.jpg';
+      if (s.includes('kruvasan') || s.includes('açma') || s.includes('poğaça')) return 'images/kruvasan.jpg';
+      if (s.includes('simit') || s.includes('gözleme') || s.includes('mantı')) return 'images/simit.jpg';
+      if (s.includes('peynir') || s.includes('kaşar') || s.includes('labne') || s.includes('hellim') || s.includes('tulum') || s.includes('ezine')) return 'images/peynir.jpg';
+      if (s.includes('yoğurt') || s.includes('quark') || s.includes('ayran') || s.includes('kefir')) return 'images/yogurt.jpg';
+      if (s.includes('süt')) return 'images/sut.jpg';
+      if (s.includes('nohut') || s.includes('humus')) return 'images/nohut.jpg';
+      if (s.includes('mercimek') || s.includes('fasulye') || s.includes('barbunya') || s.includes('börülce') || s.includes('bulgur') || s.includes('tarhana')) return 'images/bakliyat.jpg';
+      if (s.includes('yumurta')) return 'images/yumurta.jpg';
+      if (s.includes('tavuk') || s.includes('hindi')) return 'images/tavuk.jpg';
+      if (s.includes('sucuk') || s.includes('sosis') || s.includes('salam') || s.includes('pastırma') || s.includes('kavurma')) return 'images/sucuk.jpg';
+      if (s.includes('somon') || s.includes('balık') || s.includes('hamsi') || s.includes('levrek') || s.includes('ton')) return 'images/balik.jpg';
+      if (s.includes('avokado')) return 'images/avokado.jpg';
+      if (s.includes('muz')) return 'images/muz.jpg';
+      if (s.includes('elma') || s.includes('armut') || s.includes('portakal') || s.includes('çilek') || s.includes('yaban') || s.includes('şeftali')) return 'images/meyve.jpg';
+      if (s.includes('brokoli') || s.includes('ıspanak') || s.includes('kabak') || s.includes('domates') || s.includes('havuç') || s.includes('patates')) return 'images/sebze.jpg';
+      if (s.includes('zeytin ')) return 'images/zeytin.jpg';
+      if (s.includes('zeytin') && !s.includes('yağ')) return 'images/zeytin.jpg';
+      if (s.includes('yağ') || s.includes('tereyağ') || s.includes('margarin')) return 'images/zeytinyagi.jpg';
+      if (s.includes('ceviz')) return 'images/badem.jpg';
+      if (s.includes('badem') || s.includes('fındık') || s.includes('kaju') || s.includes('antep') || s.includes('çekirde') || s.includes('chia') || s.includes('leblebi') || s.includes('kayısı') || s.includes('incir') || s.includes('hurma') || s.includes('fıstı')) return 'images/kuruyemis.jpg';
+      if (s.includes('cips') || s.includes('kraker') || s.includes('patlamış') || s.includes('patlağ')) return 'images/cips.jpg';
+      if (s.includes('çikolata') || s.includes('bisküvi') || s.includes('gofret') || s.includes('kek') || s.includes('brownie') || s.includes('kakao') || s.includes('jelibon') || s.includes('lokum') || s.includes('baklava') || s.includes('fındık kreması')) return 'images/cikolata.jpg';
+      if (s.includes('kahve') || s.includes('espresso')) return 'images/kahve.jpg';
+      if (s.includes('kola') || s.includes('gazoz') || s.includes('enerji') || s.includes('diyet')) return 'images/kola.jpg';
+      if (s.includes('su') || s.includes('maden')) return 'images/su.jpg';
+      if (s.includes('çay') || s.includes('ıhlamur') || s.includes('matcha') || s.includes('şalgam')) return 'images/cay.jpg';
+      if (s.includes('ezme') || s.includes('tahin')) return 'images/fistik_ezmesi.jpg';
+      if (s.includes('bal') || s.includes('pekmez') || s.includes('reçel') || s.includes('kaymak')) return 'images/bal.jpg';
+      if (s.includes('salça') || s.includes('domates') || s.includes('ketçap') || s.includes('acuka') || s.includes('biber')) return 'images/salca.jpg';
+      if (s.includes('kekik') || s.includes('sirke') || s.includes('tuz') || s.includes('baharat')) return 'images/baharat.jpg';
+      return CAT_IMG[cat] || 'images/tahil.jpg';
+    }
+
+    // [id, ad, durum, kategori, not, gramaj]
+    const RAW_PRODUCTS = [
+      [1,'Yulaf Ezmesi (Sade)','g','Tahıllar & Ekmek','Yüksek beta-glukan lif, ilave şeker/tuz yok','500 g'],
+      [2,'Tam Buğday Ekmeği','g','Tahıllar & Ekmek','Yüksek lifli tam tahıl; tuz eşiği kontrol edilir','450 g'],
+      [3,'Çavdar Ekmeği (Tam Tahıllı)','g','Tahıllar & Ekmek','Düşük glisemik yük, yüksek lif','400 g'],
+      [4,'Karabuğday (Greçka)','g','Tahıllar & Ekmek','İşlenmemiş tam tahıl benzeri, yüksek lif','500 g'],
+      [5,'Kinoa (Sade)','g','Tahıllar & Ekmek','Yüksek bitkisel protein ve lif, sodyum düşük','400 g'],
+      [6,'Esmer Pirinç','g','Tahıllar & Ekmek','Kepeği ayrılmamış tahıl, sade içerik','1 kg'],
+      [7,'Tam Buğday Makarna','g','Tahıllar & Ekmek','Lif oranı klasik makarnaya göre yüksek','500 g'],
+      [8,'Yulaf Kepeği','g','Tahıllar & Ekmek','Yoğun çözünür lif kaynağı','350 g'],
+      [9,'Tam Buğday Unu','g','Tahıllar & Ekmek','Rafine edilmemiş temel un','1 kg'],
+      [10,'Siyez Bulguru','g','Tahıllar & Ekmek','Az işlenmiş geleneksel tahıl','500 g'],
+      [11,'Beyaz Ekmek (Somun)','y','Tahıllar & Ekmek','Rafine un ve porsiyon başına sodyum yükü','200 g'],
+      [12,'Lavaş / Tortilla (Tam Buğday)','y','Tahıllar & Ekmek','Lifli ama paketli ürünlerde koruyucu/tuz kontrolü gerekir','360 g'],
+      [13,'Baldo / Osmancık Beyaz Pirinç','g','Tahıllar & Ekmek','Sade beyaz pirinç; porsiyon ve öğün dengesi önemlidir','1 kg'],
+      [14,'Klasik Makarna (Durum Buğdayı)','g','Tahıllar & Ekmek','Sade durum buğdayı makarnası; eşlik eden besinler önemlidir','500 g'],
+      [15,'Galeta / Grissini (Kepekli)','y','Tahıllar & Ekmek','Tuz ve yağ miktarı markaya göre değişir','200 g'],
+      [16,'Şekersiz Müsli','g','Tahıllar & Ekmek','İlave şekersiz müsli; kuru meyve miktarı kontrol edilir','400 g'],
+      [17,'Şekerli Kahvaltılık Gevrek','r','Tahıllar & Ekmek','Yüksek serbest şeker oranı nedeniyle seyrek tüketim uyarısı','450 g'],
+      [18,'Çikolatalı / Ballı Mısır Gevreği','r','Tahıllar & Ekmek','İlave şeker ve aroma yoğunluğu','375 g'],
+      [19,'Paketli Kruvasan / Açma','r','Tahıllar & Ekmek','Yüksek doymuş yağ, rafine un ve şeker','65 g'],
+      [20,'Hazır Soslu Çabuk Noodle','r','Tahıllar & Ekmek','Çok yüksek sodyum, rafine karbonhidrat ve yağ','75 g'],
+
+      [21,'Yarım Yağlı Sade Süt','g','Süt & Peynir','Katkısız protein/kalsiyum, dengeli yağ','1 L'],
+      [22,'Tam Yağlı Sade Süt','g','Süt & Peynir','Tek bileşenli doğal süt; doymuş yağ günlük bütçede izlenir','1 L'],
+      [23,'Laktozsuz Sade Süt','g','Süt & Peynir','İlave şeker yok, sadece laktoz parçalanmış','1 L'],
+      [24,'Sade Ev Tipi Yoğurt','g','Süt & Peynir','Şekersiz fermente süt ürünü','750 g'],
+      [25,'Probiyotik Sade Yoğurt','g','Süt & Peynir','İlave şeker/aroma içermeyen fermente seçenek','500 g'],
+      [26,'Sade Kefir','g','Süt & Peynir','Katkısız, şekersiz probiyotik içecek','1 L'],
+      [27,'Lor Peyniri (Tuzsuz / Az Tuzlu)','g','Süt & Peynir','Düşük yağ, düşük sodyum, yüksek protein','300 g'],
+      [28,'Süzme Yoğurt (Sade)','g','Süt & Peynir','Protein ve kalsiyum sağlar; yağ oranı yüksekse porsiyon izlenir','500 g'],
+      [29,'Az Tuzlu Beyaz Peynir','y','Süt & Peynir','Protein yüksek; tuz/doymuş yağ porsiyonla dengelenmeli','500 g'],
+      [30,'Tam Yağlı Klasik Beyaz Peynir','y','Süt & Peynir','Sodyum ve doymuş yağ eşiği kritik','600 g'],
+      [31,'Taze Kaşar Peyniri','y','Süt & Peynir','Yüksek doymuş yağ ve tuz içeriği','400 g'],
+      [32,'Tulum / Örgü / Çeçil Peyniri','y','Süt & Peynir','Yüksek tuz oranı nedeniyle porsiyon uyarısı','250 g'],
+      [33,'Labne Peyniri','y','Süt & Peynir','Sürülebilir yağ yoğunluğu orta-yüksek','200 g'],
+      [34,'Sade Ayran (Az Tuzlu)','g','Süt & Peynir','Şekersiz fermente süt içeceği; tuz düşükse yeşil','285 ml'],
+      [35,'Meyveli / Çilekli Süt','r','Süt & Peynir','Yüksek ilave şeker ve aroma verici','200 ml'],
+      [36,'Kakaolu Süt','r','Süt & Peynir','Serbest şeker eşiği yüksek','200 ml'],
+      [37,'Meyveli Yoğurt (Paketli)','r','Süt & Peynir','İlave şeker, nişasta ve meyve preparatı yükü','150 g'],
+      [38,'Meyveli Kefir','r','Süt & Peynir','Şeker/tatlandırıcı ilavesi nedeniyle uyarı alır','250 ml'],
+      [39,'Puding / Sütlü Hazır Tatlı','r','Süt & Peynir','Yüksek şeker, kıvam artırıcı ve doymuş yağ','150 g'],
+      [40,'Krem Şanti / Bitkisel Krema','r','Süt & Peynir','Yüksek doymuş yağ, şeker ve işlenmiş yapı','150 g'],
+
+      [41,'Kırmızı Mercimek','g','Bakliyat','Yüksek lif ve bitkisel protein, işlenmemiş','1 kg'],
+      [42,'Yeşil Mercimek','g','Bakliyat','Düşük yağ, yüksek lif ve demir/protein profili','1 kg'],
+      [43,'Sarı Mercimek','g','Bakliyat','Katkısız temel bakliyat','500 g'],
+      [44,'Nohut','g','Bakliyat','Kompleks karbonhidrat ve yüksek lif','1 kg'],
+      [45,'Kuru Fasulye','g','Bakliyat','Uzun süre tok tutan işlenmemiş bakliyat','1 kg'],
+      [46,'Barbunya (Kuru)','g','Bakliyat','Lif ve bitkisel protein kaynağı','500 g'],
+      [47,'Börülce (Kuru)','g','Bakliyat','Düşük sodyumlu temel bakliyat','500 g'],
+      [48,'Maş Fasulyesi','g','Bakliyat','Yüksek lif, katkısız','500 g'],
+      [54,'Mercimek Makarnası (%100 Bakliyat)','g','Bakliyat','Yüksek lif/protein, rafine un içermez','250 g'],
+      [55,'Haşlanmış Konserve Nohut (Az Tuzlu)','g','Bakliyat','Pratik ve besleyici; gerekirse durulanır','400 g'],
+      [57,'Hazır Çorba (Kuru Paket)','r','Bakliyat','Çok yüksek sodyum, aroma artırıcı ve nişasta','65 g'],
+      [58,'Et / Tavuk Bulyon Tablet','r','Bakliyat','Aşırı tuz ve katkı yoğunluğu','120 g'],
+      [424,'Pilavlık Bulgur','g','Bakliyat','Tam tahıl yapısını koruyan sağlıklı karbonhidrat','1 kg'],
+      [426,'Firik Bulguru (İsli)','g','Bakliyat','Yüksek lifli geleneksel tahıl','500 g'],
+      [432,'Ev Tipi Kuru Tarhana (Az Tuzlu)','g','Bakliyat','Fermente yoğurt, sebze ve tahıl; tuz azsa besleyici','500 g'],
+
+      [61,'Gezen / Organik Yumurta','g','Et, Balık & Yumurta','Yüksek biyoyararlanımlı protein, tek bileşen','10\'lu (~600 g)'],
+      [62,'Klasik Yumurta','g','Et, Balık & Yumurta','Katkısız temel protein kaynağı','15\'li (~900 g)'],
+      [63,'Derisiz Tavuk Göğsü (Taze)','g','Et, Balık & Yumurta','Düşük doymuş yağ, yüksek yağsız protein','500 g'],
+      [64,'Hindi Göğüs Fileto (Taze)','g','Et, Balık & Yumurta','Düşük yağlı, katkısız et seçeneği','500 g'],
+      [65,'Taze Somon Fileto','g','Et, Balık & Yumurta','Omega-3 yağ asitleri ve kaliteli protein','300 g'],
+      [67,'Taze Levrek / Çipura','g','Et, Balık & Yumurta','Katkısız, sodyum ilavesiz protein','400 g'],
+      [68,'Yağsız Dana Kıyma (Taze)','y','Et, Balık & Yumurta','İyi protein/demir kaynağı; doymuş yağ oranı takip edilir','500 g'],
+      [71,'Suda Ton Balığı Konservesi','y','Et, Balık & Yumurta','Yağsız protein ama sodyum oranı etiketinden izlenir','160 g'],
+      [73,'Füme Hindi Göğüs (Dilimli)','y','Et, Balık & Yumurta','İşlenmiş et tuzu/nitrit kontrolü gerekir','110 g'],
+      [74,'Klasik Fermente Sucuk','r','Et, Balık & Yumurta','Yüksek doymuş yağ, tuz ve işlenmiş et profili','250 g'],
+      [75,'Sosis (Dana / Tavuk)','r','Et, Balık & Yumurta','İşlenmiş et, yüksek sodyum, yağ ve koruyucu katkı','200 g'],
+      [76,'Salam (Macar / Fıstıklı)','r','Et, Balık & Yumurta','Ultra işlenmiş et kategorisi, yüksek tuz/yağ','150 g'],
+      [484,'Kayseri Sırt Pastırması','r','Et, Balık & Yumurta','Kurutma tuzu/sodyum çok yüksek olduğu için kırmızı','120 g'],
+
+      [81,'Brokoli (Taze / Dondurulmuş)','g','Sebze & Meyve','Yüksek lif, düşük kalori, sıfır ilave şeker/tuz','500 g'],
+      [82,'Ispanak (Taze / Dondurulmuş)','g','Sebze & Meyve','Mikro besin ve lif açısından çok güçlü','500 g'],
+      [84,'Domates / Salatalık / Marul','g','Sebze & Meyve','Yüksek su ve lif oranı, katkısız','1 kg'],
+      [89,'Avokado (Taze)','g','Sebze & Meyve','Sağlıklı tekli doymamış yağ ve lif','1 adet (~180 g)'],
+      [90,'Elma / Armut / Portakal','g','Sebze & Meyve','Bütün meyve lifi şeker emilimini dengeler','1 kg'],
+      [91,'Yaban Mersini / Çilek / Böğürtlen','g','Sebze & Meyve','Düşük şekerli, yüksek lifli meyveler','250 g'],
+      [92,'Muz (Taze)','g','Sebze & Meyve','Potasyum ve lif kaynağı; tek adetle dengelenir','500 g'],
+      [94,'Patates (Taze)','g','Sebze & Meyve','Sade patates temel besindir; pişirme yöntemi belirleyicidir','1 kg'],
+      [99,'Dondurulmuş Parmak Patates','r','Sebze & Meyve','Kızartma yağı ve yüksek enerji yoğunluğu','1 kg'],
+      [519,'Amasya Elması / Starking Elma','g','Sebze & Meyve','Bütün meyve lifi tokluk sağlar','1 kg'],
+      [529,'Anamur Muzu (Yerli)','g','Sebze & Meyve','Potasyum ve lif zengini, katkısız ara öğün','750 g'],
+
+      [101,'Natürel Sızma Zeytinyağı','g','Yağ & Zeytin','Doymamış yağ ağırlıklı; yemeklerde miktar dengesi yeterlidir','750 ml'],
+      [102,'Riviera Zeytinyağı','g','Yağ & Zeytin','Doymamış yağ kaynağı','1 L'],
+      [108,'Tereyağı (Sade)','y','Yağ & Zeytin','Günlük doymuş yağ bütçesi içinde ölçülü kullanılmalı','250 g'],
+      [109,'Az Tuzlu Siyah Zeytin','y','Yağ & Zeytin','Sağlıklı yağ içerir ama tuz oranı kritik','400 g'],
+      [110,'Az Tuzlu Yeşil Zeytin','y','Yağ & Zeytin','Porsiyon başına sodyum takip edilmeli','400 g'],
+      [114,'Hazır Ketçap','y','Yağ & Zeytin','İlave şeker ve tuz markaya göre değişir','400 g'],
+      [115,'Hazır Mayonez','y','Yağ & Zeytin','Yağ yoğun bir sostur; porsiyon önemlidir','350 g'],
+      [118,'Nar Ekşisi Sosu (Glikozlu)','r','Yağ & Zeytin','Glikoz şurubu ve karamel riski','250 ml'],
+      [315,'Gemlik Yağlı Siyah Zeytin','g','Yağ & Zeytin','Tekli doymamış yağ kaynağı; porsiyonla sınırlı','500 g'],
+
+      [121,'Çiğ Badem','g','Kuruyemiş','Sağlıklı yağ, E vitamini ve lif; tuzsuz','200 g'],
+      [122,'Çiğ Ceviz İçi','g','Kuruyemiş','Bitkisel omega-3 ve antioksidan kaynağı','200 g'],
+      [123,'Çiğ Fındık İçi','g','Kuruyemiş','Tekli doymamış yağ ve lif; katkısız','200 g'],
+      [126,'Çiğ Kabak Çekirdeği','g','Kuruyemiş','Magnezyum, çinko ve sağlıklı yağ kaynağı','150 g'],
+      [128,'Chia Tohumu','g','Kuruyemiş','Çok yüksek lif ve omega-3 profili','200 g'],
+      [131,'Gün Kurusu Kayısı (Kükürtsüz)','y','Kuruyemiş','Lifli ama yoğun doğal şeker; 2-3 adet önerilir','250 g'],
+      [134,'Hurma (Medine / Kudüs)','y','Kuruyemiş','Lifli doğal tatlı alternatifi; porsiyon sınırı önemli','250 g'],
+      [135,'Kavrulmuş Tuzlu Yer Fıstığı','y','Kuruyemiş','Yüksek tuz ve kavurma yağı yükü','200 g'],
+      [140,'Çikolata Kaplı Kuruyemiş / Draje','r','Kuruyemiş','Yüksek ilave şeker ve doymuş yağ','150 g'],
+      [611,'Giresun Çiğ Tombul Fındık','g','Kuruyemiş','Tuzsuz, yüksek lif ve tekli doymamış yağ','250 g'],
+      [615,'Kaman / Niksar Çiğ Ceviz','g','Kuruyemiş','Yerli omega-3 ve polifenol deposu','250 g'],
+
+      [141,'Sade Patlamış Mısır (Az Tuzlu)','g','Atıştırmalık','Tam tahıl atıştırmalık, düşük kalori','100 g'],
+      [145,'%85 Kakao Bitter Çikolata','g','Atıştırmalık','Şeker oranı düşük, ölçülü porsiyon önerilir','80 g'],
+      [146,'%70 Kakao Bitter Çikolata','g','Atıştırmalık','Ölçülü (1-2 kare) porsiyonda kabul edilebilir','80 g'],
+      [147,'Şekersiz Hurmalı Meyve Barı','g','Atıştırmalık','Katkısız ama yoğun meyve şekeri barındırır','40 g'],
+      [149,'Sütlü Çikolata','r','Atıştırmalık','Yüksek serbest şeker ve doymuş yağ','80 g'],
+      [151,'Kremalı Sandviç Bisküvi','r','Atıştırmalık','Şeker, bitkisel yağ ve rafine un kombinasyonu','120 g'],
+      [154,'Patates Cipsi (Klasik / Baharatlı)','r','Atıştırmalık','Yüksek yağ, tuz ve kalori yoğunluğu','125 g'],
+      [156,'Jelibon / Yumuşak Şekerleme','r','Atıştırmalık','Saf glikoz/şeker şurubu ve renklendirici','100 g'],
+      [159,'Çubuk Kraker (Tuzlu)','y','Atıştırmalık','Rafine un ve yüksek yüzey tuzu','80 g'],
+      [404,'Tuzsuz Sarı Leblebi','g','Atıştırmalık','Yüksek lif, düşük yağ, katkısız yerli atıştırmalık','200 g'],
+      [406,'Şekerli Leblebi','r','Atıştırmalık','Dış kaplaması tamamen kristal şeker','200 g'],
+
+      [161,'Doğal Kaynak Suyu','g','İçecekler','Sıfır şeker, sıfır kalori, temel ihtiyaç','1.5 L'],
+      [162,'Sade Doğal Maden Suyu','g','İçecekler','Şekersiz mineral desteği; sodyum oranı izlenir','200 ml'],
+      [163,'Şekersiz Yeşil Çay','g','İçecekler','Kalorisiz antioksidan içecek','40 g (20 süzen)'],
+      [166,'Şekersiz Türk Kahvesi','g','İçecekler','Sade tüketimde şekersiz ve katkısız','100 g'],
+      [167,'Şekersiz Filtre Kahve / Espresso','g','İçecekler','Şurup ve şeker içermeyen sade kahve','250 g'],
+      [168,'Şekersiz Badem / Yulaf Sütü','g','İçecekler','İlave şekersiz bitkisel içecek alternatifi','1 L'],
+      [170,'%100 Taze Sıkım Portakal Suyu','y','İçecekler','İlave şekersiz ama serbest şeker kaynağı; küçük porsiyon','250 ml'],
+      [173,'Gazlı Kola / Gazoz (Şekerli)','r','İçecekler','Çok yüksek serbest şeker (kutu başına ~35g şeker)','330 ml'],
+      [174,'Diyet / Zero Gazlı İçecekler','y','İçecekler','Serbest şeker içermez; tatlandırıcı ihtiyatı not edilir','330 ml'],
+      [178,'Enerji İçeceği','r','İçecekler','Yüksek şeker/tatlandırıcı, kafein ve uyarıcı katkılar','250 ml'],
+      [179,'Hazır 3\'ü 1 Arada Kahve','r','İçecekler','Şeker, glikoz şurubu, bitkisel yağ tozu ve aroma','18 g'],
+      [341,'Dökme Siyah Çay (Rize)','g','İçecekler','Şekersiz demlendiğinde sıfır kalori, antioksidan','500 g'],
+      [353,'Geleneksel Yayık Ayranı (Az Tuzlu)','g','İçecekler','Fermente yoğurt ve su; tuz oranı düşükse yeşil','285 ml'],
+
+      [181,'%100 Şekersiz Yer Fıstığı Ezmesi','g','Kahvaltılık','Tek bileşenli; ilave şeker/tuz içermeyen ürün yeşildir','340 g'],
+      [182,'%100 Şekersiz Badem / Fındık Ezmesi','g','Kahvaltılık','Tek bileşenli ve ilave şekersiz','200 g'],
+      [183,'%100 Susam Tahini','g','Kahvaltılık','Doymamış yağ ve mineraller içerir','300 g'],
+      [185,'Süzme Çiçek / Çam Balı (Saf)','y','Kahvaltılık','Doğal ürün ama serbest şeker sayılır; çok az tüketilmeli','460 g'],
+      [186,'Üzüm / Keçiboynuzu Pekmezi (Saf)','y','Kahvaltılık','Mineral içerir ama yoğun serbest şeker kaynağıdır','400 g'],
+      [188,'Kakaolu Fındık Kreması','r','Kahvaltılık','İçeriğinin büyük kısmı şeker ve bitkisel yağ','350 g'],
+      [190,'Klasik Çilek / Vişne Reçeli','r','Kahvaltılık','Yüksek ilave şeker oranı','380 g'],
+
+      [201,'Domates Rendesi (Tuzsuz/Şekersiz)','g','Konserve & Sos','Sadece domatesten oluşan pratik yemeklik baz','700 g'],
+      [206,'Domates Salçası (Az Tuzlu)','y','Konserve & Sos','Tuz miktarı markaya göre değişir; kullanılan miktar önemlidir','430 g'],
+      [216,'Hazır Humus (Paketli)','g','Konserve & Sos','Nohut ve tahin bazlı besleyici seçenek','200 g'],
+      [217,'Acuka / Kahvaltılık Sos','r','Konserve & Sos','Çok yüksek tuz, yağ ve bazen şeker ilavesi','300 g'],
+
+      [221,'Kuru Kekik / Nane / Zerdeçal','g','Baharat & Çeşni','Tuz eklemeden lezzet artırmaya yardımcı doğal baharatlar','50 g'],
+      [222,'Sirke / Limon Suyu','g','Baharat & Çeşni','Salatalarda tuz yerine aroma katan sade seçenek','500 ml'],
+      [229,'Saf Kakao Tozu (%100 Şekersiz)','g','Baharat & Çeşni','İlave şeker içermeyen saf kakao','100 g'],
+      [600,'Ev Yapımı Fermente Elma Sirkesi','g','Baharat & Çeşni','Sıfır şeker, sıfır tuz','500 ml'],
+
+      [321,'Sade Simit (Fırın / Susamlı)','y','Fırın & Pastane','Susam sağlıklı yağ içerir ama beyaz un ve pekmez yükü var','110 g'],
+      [322,'Tam Buğdaylı Simit','g','Fırın & Pastane','Lif oranı artırılmış daha dengeli kahvaltı seçeneği','110 g'],
+      [323,'Sade Poğaça (Pastane / Paketli)','r','Fırın & Pastane','Yüksek margarin/doymuş yağ, rafine un ve tuz','90 g'],
+      [328,'Gözleme (Ispanaklı / Lor Peynirli)','g','Fırın & Pastane','Sebze ve protein içerir; yüzey yağı miktarı belirleyici','220 g'],
+      [456,'Dondurulmuş Kayseri Mantısı','g','Fırın & Pastane','Protein ve hamur dengesi; porsiyon ve tuz takip edilir','450 g'],
+      [701,'Ekşi Mayalı Köy Ekmeği','g','Fırın & Pastane','Uzun fermantasyon, yüksek lif ve sade içerik','600 g'],
+      [726,'Wasa / Çavdar Gevreği','g','Fırın & Pastane','Yüksek lif, sıfır şeker, düşük yağ','270 g'],
+
+      [729,'Şekersiz Granola (Yulaf-Kuruyemiş)','g','Sporcu & Özel','İlave şeker ve şurup içermeyen kahvaltılık','320 g'],
+      [854,'Yüksek Proteinli Yoğurt / Quark','g','Sporcu & Özel','Yüksek protein, düşük yağ, ilave şeker yok','200 g'],
+      [858,'Şekerli Protein Bar','r','Sporcu & Özel','Yüksek serbest şeker şurubu ve doymuş yağ','50 g'],
+      [881,'Matcha Tozu (Saf, Şekersiz)','g','Sporcu & Özel','Şekersiz ve katkısız yeşil çay tozu','50 g'],
+      [301,'Ezine Tam Yağlı Beyaz Peynir','y','Süt & Peynir','Yüksek kalsiyum/protein ama sodyum ve doymuş yağ kritik','500 g'],
+      [302,'Ezine Koyun / Keçi Peyniri','g','Süt & Peynir','Zengin protein; tuz oranı etiketinden kontrol edilir','350 g'],
+      [309,'Hellim Peyniri','r','Süt & Peynir','Çok yüksek sodyum ve doymuş yağ yoğunluğu','250 g'],
+    ];
+
+    // 100 g / 100 ml başına yaklaşık referans besin değerleri üretici
+    function estimateNutrition(name, status, cat) {
+      const s = name.toLocaleLowerCase('tr-TR');
+      if (s.includes('suyu') && (s.includes('kaynak') || s.includes('maden'))) return { kcal: 0, carb: 0, sugar: 0, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0.02 };
+      if (s.includes('yeşil çay') || s.includes('dökme siyah çay') || s.includes('ıhlamur')) return { kcal: 1, carb: 0, sugar: 0, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0 };
+      if (s.includes('türk kahvesi') || s.includes('filtre kahve')) return { kcal: 2, carb: 0.3, sugar: 0, fat: 0, sat: 0, prot: 0.1, fiber: 0, salt: 0 };
+      if (s.includes('sirke') || s.includes('limon')) return { kcal: 21, carb: 0.9, sugar: 0.4, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0.02 };
+      if (s.includes('kola') || s.includes('gazoz')) return { kcal: 42, carb: 10.6, sugar: 10.6, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0.02 };
+      if (s.includes('enerji içeceği')) return { kcal: 45, carb: 11, sugar: 10.8, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0.1 };
+      if (s.includes('zero') || s.includes('diyet')) return { kcal: 1, carb: 0, sugar: 0, fat: 0, sat: 0, prot: 0, fiber: 0, salt: 0.03 };
+      if (s.includes('portakal suyu')) return { kcal: 45, carb: 10.4, sugar: 8.4, fat: 0.2, sat: 0, prot: 0.7, fiber: 0.2, salt: 0 };
+      if (s.includes('3\'ü 1')) return { kcal: 430, carb: 76, sugar: 55, fat: 12, sat: 10, prot: 2.5, fiber: 1.5, salt: 0.4 };
+      if (s.includes('yulaf') || s.includes('müsli')) return { kcal: 372, carb: 62, sugar: 1.4, fat: 6.5, sat: 1.2, prot: 12.5, fiber: 10.1, salt: 0.02 };
+      if (s.includes('granola')) return { kcal: 425, carb: 54, sugar: 5.5, fat: 16, sat: 2.5, prot: 11.5, fiber: 9.2, salt: 0.05 };
+      if (s.includes('zeytinyağ')) return { kcal: 884, carb: 0, sugar: 0, fat: 99.8, sat: 14, prot: 0, fiber: 0, salt: 0 };
+      if (s.includes('tereyağ')) return { kcal: 717, carb: 0.1, sugar: 0.1, fat: 81, sat: 51, prot: 0.9, fiber: 0, salt: 0.05 };
+      if (s.includes('zeytin')) return { kcal: 155, carb: 4.5, sugar: 0.2, fat: 14.5, sat: 2.1, prot: 1.2, fiber: 3.3, salt: s.includes('az tuzlu') ? 2.1 : 3.2 };
+      if (s.includes('fıstığı ezmesi') || s.includes('badem / fındık ezmesi')) return { kcal: 598, carb: 16, sugar: 4.2, fat: 51, sat: 6.8, prot: 26, fiber: 7.5, salt: 0.02 };
+      if (s.includes('tahin')) return { kcal: 595, carb: 21, sugar: 0.5, fat: 53.7, sat: 7.5, prot: 17, fiber: 9.3, salt: 0.05 };
+      if (s.includes('bal')) return { kcal: 304, carb: 82.4, sugar: 82.1, fat: 0, sat: 0, prot: 0.3, fiber: 0.2, salt: 0.01 };
+      if (s.includes('pekmez')) return { kcal: 290, carb: 72, sugar: 65, fat: 0.2, sat: 0, prot: 1.4, fiber: 0.5, salt: 0.05 };
+      if (s.includes('fındık kreması')) return { kcal: 539, carb: 57.5, sugar: 56.3, fat: 30.9, sat: 10.6, prot: 6.3, fiber: 3.4, salt: 0.1 };
+      if (s.includes('reçel')) return { kcal: 250, carb: 64, sugar: 58, fat: 0.1, sat: 0, prot: 0.4, fiber: 1.1, salt: 0.03 };
+      if (s.includes('quark') || s.includes('proteinli yoğurt')) return { kcal: 68, carb: 4.1, sugar: 3.8, fat: 0.5, sat: 0.3, prot: 11.2, fiber: 0, salt: 0.1 };
+      if (s.includes('lor')) return { kcal: 105, carb: 3.5, sugar: 2.2, fat: 2.8, sat: 1.6, prot: 17.5, fiber: 0, salt: 0.35 };
+      if (s.includes('süzme yoğurt')) return { kcal: 118, carb: 4.2, sugar: 3.8, fat: 7.0, sat: 4.5, prot: 9.5, fiber: 0, salt: 0.1 };
+      if (s.includes('yoğurt') && !s.includes('meyveli')) return { kcal: 62, carb: 4.8, sugar: 4.4, fat: 3.0, sat: 1.9, prot: 3.6, fiber: 0, salt: 0.1 };
+      if (s.includes('meyveli yoğurt')) return { kcal: 108, carb: 16.5, sugar: 13.8, fat: 2.8, sat: 1.8, prot: 3.4, fiber: 0.4, salt: 0.12 };
+      if (s.includes('süt') && !s.includes('meyveli') && !s.includes('kakaolu') && !s.includes('badem')) return { kcal: s.includes('yarım') ? 46 : 62, carb: 4.8, sugar: 4.7, fat: s.includes('yarım') ? 1.5 : 3.3, sat: s.includes('yarım') ? 1.0 : 2.1, prot: 3.3, fiber: 0, salt: 0.1 };
+      if (s.includes('meyveli') || s.includes('kakaolu süt')) return { kcal: 78, carb: 12.2, sugar: 10.9, fat: 1.8, sat: 1.1, prot: 2.9, fiber: 0.3, salt: 0.12 };
+      if (s.includes('kefir') && !s.includes('meyveli')) return { kcal: 54, carb: 4.3, sugar: 4.0, fat: 2.5, sat: 1.6, prot: 3.3, fiber: 0, salt: 0.1 };
+      if (s.includes('ayran')) return { kcal: 38, carb: 2.8, sugar: 2.4, fat: 1.9, sat: 1.2, prot: 2.3, fiber: 0, salt: 0.45 };
+      if (s.includes('hellim')) return { kcal: 321, carb: 2.2, sugar: 1.2, fat: 25, sat: 17, prot: 22, fiber: 0, salt: 2.9 };
+      if (s.includes('kaşar') || s.includes('tulum')) return { kcal: 342, carb: 1.8, sugar: 0.8, fat: 26, sat: 16.5, prot: 25, fiber: 0, salt: 2.3 };
+      if (s.includes('peynir') || s.includes('labne')) return { kcal: 270, carb: 2.5, sugar: 1.1, fat: 21, sat: 13, prot: 17, fiber: 0, salt: s.includes('az tuzlu') ? 1.5 : 2.4 };
+      if (s.includes('tavuk') || s.includes('hindi')) return { kcal: 120, carb: 0, sugar: 0, fat: 2.6, sat: 0.7, prot: 23.5, fiber: 0, salt: s.includes('füme') ? 1.8 : 0.15 };
+      if (s.includes('somon')) return { kcal: 208, carb: 0, sugar: 0, fat: 13.4, sat: 3.1, prot: 20.4, fiber: 0, salt: 0.12 };
+      if (s.includes('levrek') || s.includes('ton')) return { kcal: 122, carb: 0, sugar: 0, fat: 2.8, sat: 0.8, prot: 24, fiber: 0, salt: s.includes('ton') ? 0.9 : 0.12 };
+      if (s.includes('yumurta')) return { kcal: 155, carb: 1.1, sugar: 0.4, fat: 10.6, sat: 3.3, prot: 12.6, fiber: 0, salt: 0.35 };
+      if (s.includes('sucuk') || s.includes('sosis') || s.includes('salam')) return { kcal: 332, carb: 2.1, sugar: 0.8, fat: 28, sat: 11.5, prot: 16.5, fiber: 0, salt: 2.9 };
+      if (s.includes('pastırma')) return { kcal: 250, carb: 1.8, sugar: 0.5, fat: 12.5, sat: 4.9, prot: 31, fiber: 0, salt: 4.6 };
+      if (s.includes('kıyma')) return { kcal: 196, carb: 0, sugar: 0, fat: 11.5, sat: 4.8, prot: 22.1, fiber: 0, salt: 0.16 };
+      if (s.includes('mercimek') || s.includes('nohut') || s.includes('fasulye') || s.includes('barbunya') || s.includes('börülce')) return { kcal: 335, carb: 58, sugar: 2.1, fat: 1.6, sat: 0.3, prot: 22, fiber: 12.5, salt: 0.03 };
+      if (s.includes('bulgur')) return { kcal: 342, carb: 76, sugar: 0.4, fat: 1.3, sat: 0.2, prot: 12.3, fiber: 12.5, salt: 0.02 };
+      if (s.includes('avokado')) return { kcal: 160, carb: 8.5, sugar: 0.7, fat: 14.7, sat: 2.1, prot: 2.0, fiber: 6.7, salt: 0.01 };
+      if (s.includes('muz')) return { kcal: 89, carb: 22.8, sugar: 12.2, fat: 0.3, sat: 0.1, prot: 1.1, fiber: 2.6, salt: 0 };
+      if (s.includes('elma') || s.includes('armut') || s.includes('portakal')) return { kcal: 52, carb: 13.8, sugar: 10.4, fat: 0.2, sat: 0, prot: 0.3, fiber: 2.4, salt: 0 };
+      if (s.includes('çilek') || s.includes('yaban')) return { kcal: 42, carb: 9.8, sugar: 5.8, fat: 0.3, sat: 0, prot: 0.8, fiber: 2.8, salt: 0 };
+      if (s.includes('badem') || s.includes('fındık') || s.includes('ceviz') || s.includes('çekirde')) return { kcal: 612, carb: 16, sugar: 3.4, fat: 54, sat: 4.9, prot: 19.5, fiber: 9.8, salt: s.includes('tuzlu') ? 1.4 : 0.02 };
+      if (s.includes('kayısı') || s.includes('hurma')) return { kcal: 277, carb: 68, sugar: 56, fat: 0.4, sat: 0.1, prot: 2.5, fiber: 7.4, salt: 0.01 };
+      if (s.includes('chia')) return { kcal: 486, carb: 42, sugar: 0, fat: 31, sat: 3.3, prot: 16.5, fiber: 34.4, salt: 0.04 };
+      if (s.includes('%85')) return { kcal: 590, carb: 22, sugar: 13, fat: 49, sat: 29, prot: 10, fiber: 11, salt: 0.02 };
+      if (s.includes('%70')) return { kcal: 568, carb: 36, sugar: 27, fat: 41, sat: 24, prot: 8, fiber: 9, salt: 0.02 };
+      if (s.includes('cips')) return { kcal: 536, carb: 53, sugar: 1.5, fat: 34, sat: 3.8, prot: 7.0, fiber: 4.4, salt: 1.7 };
+      if (s.includes('jelibon')) return { kcal: 343, carb: 77, sugar: 58, fat: 0.1, sat: 0, prot: 6.5, fiber: 0, salt: 0.1 };
+      if (s.includes('çikolata') || s.includes('gofret') || s.includes('bisküvi')) return { kcal: 512, carb: 60, sugar: 44, fat: 26, sat: 14, prot: 6.2, fiber: 2.8, salt: 0.42 };
+      if (s.includes('kruvasan') || s.includes('poğaça') || s.includes('açma')) return { kcal: 392, carb: 45, sugar: 7.5, fat: 20, sat: 10.5, prot: 7.5, fiber: 2.1, salt: 1.1 };
+      if (s.includes('simit')) return { kcal: 305, carb: 54, sugar: 4.5, fat: 5.5, sat: 1.1, prot: 9.8, fiber: s.includes('tam') ? 6.2 : 3.1, salt: 1.3 };
+      if (s.includes('ekmek') || s.includes('wasa')) return { kcal: 258, carb: 48, sugar: 2.4, fat: 2.4, sat: 0.5, prot: 9.2, fiber: s.includes('beyaz') ? 2.5 : 7.2, salt: 1.1 };
+      if (s.includes('leblebi') && !s.includes('şekerli')) return { kcal: 372, carb: 58, sugar: 3.2, fat: 5.4, sat: 0.8, prot: 20.5, fiber: 11.4, salt: 0.05 };
+      if (cat === 'Sebze & Meyve') return { kcal: 34, carb: 6.5, sugar: 2.5, fat: 0.3, sat: 0.1, prot: 2.4, fiber: 3.0, salt: 0.03 };
+      if (cat === 'Baharat & Çeşni') return { kcal: 280, carb: 52, sugar: 4.0, fat: 6.0, sat: 1.2, prot: 11, fiber: 22, salt: 0.06 };
+      if (status === 'r') return { kcal: 365, carb: 58, sugar: 28, fat: 12, sat: 5.5, prot: 5.5, fiber: 1.8, salt: 1.6 };
+      if (status === 'y') return { kcal: 245, carb: 32, sugar: 9.5, fat: 9.2, sat: 3.5, prot: 7.5, fiber: 3.2, salt: 1.1 };
+      return { kcal: 210, carb: 34, sugar: 2.2, fat: 3.5, sat: 0.7, prot: 9.0, fiber: 5.5, salt: 0.12 };
+    }
+
+    const PRODUCTS = RAW_PRODUCTS.map(([id, name, status, cat, note, gram]) => ({
+      id, name, status, cat, note, gram,
+      img: getProductImg(name, cat),
+      nutr: estimateNutrition(name, status, cat),
+    }));
+
+    const META = {
+      g: { text: 'Yeşil', cls: 'st-g', pill: 'pill-g', color: '#0F9D58', long: 'Günlük Kiler Seçeneği' },
+      y: { text: 'Sarı', cls: 'st-y', pill: 'pill-y', color: '#D98A00', long: 'İçeriğe / Miktara Dikkat' },
+      r: { text: 'Kırmızı', cls: 'st-r', pill: 'pill-r', color: '#DC2626', long: 'Belirgin Yüksek Risk' },
+    };
+
+    const DEMO_ITEMS = [
+      { code: '01', name: 'UHT Kutu Süt (Tam Yağlı)', status: 'g', cat: 'Süt & Peynir', label: 'GÜVENLİ (Onay)', desc: 'Katkısız doğal protein ve kalsiyum kaynağıdır.', alt: null },
+      { code: '02', name: 'Tam Buğday Tost Ekmeği', status: 'g', cat: 'Tahıllar & Ekmek', label: 'GÜVENLİ (Onay)', desc: 'Yüksek lif oranına sahiptir, rafine beyaz un içermez.', alt: null },
+      { code: '03', name: 'Dilimli Kaşar Peyniri', status: 'g', cat: 'Süt & Peynir', label: 'GÜVENLİ (Onay)', desc: 'Vakumlu ambalajda dengeli protein ve yağ profili sunar.', alt: null },
+      { code: '04', name: '%100 Doğal Meyve Suyu', status: 'g', cat: 'İçecekler', label: 'GÜVENLİ (Onay)', desc: 'İlave şeker ve glikoz şurubu içermez.', alt: null },
+      { code: '05', name: 'Cam Şişe Sızma Zeytinyağı', status: 'g', cat: 'Yağ & Zeytin', label: 'GÜVENLİ (Onay)', desc: 'Sağlıklı tekli doymamış yağ asitleri içerir.', alt: null },
+      { code: '06', name: 'Vakumlu Kırmızı Mercimek', status: 'g', cat: 'Bakliyat', label: 'GÜVENLİ (Onay)', desc: 'Yüksek bitkisel protein ve demir kaynağıdır.', alt: null },
+      { code: '07', name: 'Paketli Yulaf Ezmesi', status: 'g', cat: 'Tahıllar & Ekmek', label: 'GÜVENLİ (Onay)', desc: 'Düşük glisemik indeksli, katkısız tam tahıldır.', alt: null },
+      { code: '08', name: 'Yüksek Şekerli Gazlı İçecek', status: 'r', cat: 'İçecekler', label: 'RİSKLİ (Uyarı)', desc: 'Günlük serbest şeker sınırını aşar; Kırmızı Uyarı verir.', alt: 'Sade Doğal Maden Suyu (#162)' },
+      { code: '09', name: 'Trans Yağlı Hazır Kraker / Cips', status: 'r', cat: 'Atıştırmalık', label: 'RİSKLİ (Uyarı)', desc: 'Trans yağ ve yüksek sodyum nedeniyle Kırmızı Uyarı verir.', alt: 'Tuzsuz Sarı Leblebi (#404)' },
+      { code: '10', name: 'Yapay Boyalı Şekerleme / Jelibon', status: 'r', cat: 'Atıştırmalık', label: 'RİSKLİ (Uyarı)', desc: 'Sentetik renklendirici ve tatlandırıcı nedeniyle Kırmızı Uyarı verir.', alt: 'Gün Kurusu Kayısı (#131)' },
+    ];
+
+    // Her açılışta farklı rastgele sorular çıkaran soru havuzu
+    const AI_PROMPT_POOL = [
+      'Sağlıklı kahvaltı sepeti öner',
+      'Yüksek proteinli ürünler hangileri?',
+      'Düşük şekerli atıştırmalık bul',
+      'Spor sonrası için ne almalıyım?',
+      'Kahve yanına iyi gidecekler',
+      'Akşam yemeği için pratik ve sağlıklı',
+      'Çay saatine uygun yeşil ürünler',
+      'Kırmızı ürünler yerine sağlıklı alternatifler',
+      'Diyet dostu ara öğün sepeti hazırla',
+      'Çocukların beslenme çantasına ne koyayım?',
+      'Yüksek lifli, tok tutan ürünler',
+      'Tuzsuz ve sodyumu düşük seçenekler',
+      'Hızlı çorba ve bakliyat sepeti yap',
+      'Tatlı krizi için dengeli öneri',
+      'Omega-3 ve sağlıklı yağ kaynakları',
+      'Yumurta ile iyi giden kahvaltılıklar',
+      'Bitki çayı ve rahatlatıcı akşam sepeti',
+      'Sıfır şekerli içecek önerileri',
+    ];
+
+    // Birlikte İyi Gidebilecekler motoru (KilerAsistan)
+    function getPairings(p) {
+      const s = p.name.toLocaleLowerCase('tr-TR');
+      let targets = [];
+      if (s.includes('yulaf') || s.includes('müsli') || s.includes('granola')) {
+        targets = [[21,'Sütle yumuşatın'],[92,'Doğal tatlılık'],[121,'Çıtır E vitamini'],[128,'Ekstra lif & omega-3']];
+      } else if (s.includes('kahve') || s.includes('espresso')) {
+        targets = [[145,'Şeker yükü az eşlikçi'],[123,'Sağlıklı kuruyemiş'],[134,'Doğal tatlılık'],[168,'Sade bitkisel süt']];
+      } else if (s.includes('çay') || s.includes('ıhlamur') || s.includes('matcha')) {
+        targets = [[122,'Omega-3 atıştırmalık'],[404,'Hafif ve lifli'],[131,'2-3 adet dengeli'],[146,'Ölçülü bitter']];
+      } else if (s.includes('mercimek') || s.includes('nohut') || s.includes('fasulye') || s.includes('bulgur')) {
+        targets = [[101,'Yemeğe sağlıklı yağ'],[201,'Katkısız domates baz'],[221,'Tuzsuz aroma'],[222,'Lezzet dengeleyici']];
+      } else if (s.includes('yumurta')) {
+        targets = [[89,'Sağlıklı yağ uyumu'],[2,'Tam tahıl eşlikçi'],[84,'Taze kahvaltılık'],[302,'Protein desteği']];
+      } else if (s.includes('somon') || s.includes('levrek') || s.includes('tavuk') || s.includes('hindi')) {
+        targets = [[81,'Hafif sebze garnitür'],[424,'Kompleks karbonhidrat'],[101,'Zeytinyağı dokunuşu'],[222,'Limon/sirke sosu']];
+      } else if (s.includes('ekmek') || s.includes('simit') || s.includes('lavaş') || s.includes('wasa')) {
+        targets = [[181,'Şekersiz sürülebilir'],[89,'Doyurucu ezme'],[27,'Az tuzlu protein'],[315,'Ölçülü zeytin']];
+      } else if (s.includes('yoğurt') || s.includes('quark') || s.includes('kefir')) {
+        targets = [[1,'Tok tutan kase'],[91,'Antioksidan meyve'],[122,'Sağlıklı yağ'],[128,'Lif desteği']];
+      } else if (s.includes('kola') || s.includes('gazoz') || s.includes('enerji') || s.includes('cips') || s.includes('jelibon')) {
+        targets = [[162,'Şekersiz ferah alternatif'],[404,'Tuzsuz kıtır alternatif'],[141,'Düşük kalorili atıştırmalık'],[131,'Doğal tatlı alternatif']];
+      } else {
+        targets = [[101,'Mutfak temeli'],[121,'Tuzsuz ara öğün'],[84,'Taze tamamlayıcı'],[162,'Şekersiz içecek']];
+      }
+      return targets
+        .filter(([id]) => id !== p.id)
+        .map(([id, reason]) => {
+          const item = PRODUCTS.find(x => x.id === id);
+          return item ? { p: item, reason } : null;
+        })
+        .filter(Boolean)
+        .slice(0, 4);
+    }
+
+    // KilerAsistan Akıllı Yanıt Üretici
+    function askKilerAsistan(rawQuery) {
+      const q = rawQuery.toLocaleLowerCase('tr-TR');
+      let ids = [], reply = '';
+
+      if (q.includes('kahvaltı')) {
+        ids = [1, 61, 89, 2, 341];
+        reply = 'Dengeli ve tok tutan bir **kahvaltı sepeti** hazırladım: lifli tam tahıl, kaliteli protein ve sağlıklı yağ dengesi var.';
+      } else if (q.includes('protein') || q.includes('spor') || q.includes('kas')) {
+        ids = [854, 63, 27, 61, 71];
+        reply = 'En yüksek proteinli, günlük tüketime uygun ürünlerden seçtim. Tek tuşla hepsini sepete ekleyebilirsiniz.';
+      } else if (q.includes('şeker') && (q.includes('düşük') || q.includes('sıfır') || q.includes('yok') || q.includes('şekersiz'))) {
+        ids = [145, 181, 162, 166, 726];
+        reply = 'İlave şeker içermeyen veya şekeri en düşük **Yeşil** seçenekleri bir araya getirdim.';
+      } else if (q.includes('tatlı') || q.includes('kriz')) {
+        ids = [145, 147, 131, 92];
+        reply = 'Rafine şeker yükü yerine ölçülü **bitter çikolata** ve lifli meyve/hurma tabanlı daha dengeli alternatifler:';
+      } else if (q.includes('kahve')) {
+        ids = [166, 145, 123, 134];
+        reply = 'Kahvenin yanına şeker dalgalanması yapmadan iyi giden eşlikçiler:';
+      } else if (q.includes('çay') || q.includes('ıhlamur') || q.includes('rahat')) {
+        ids = [341, 122, 404, 131];
+        reply = 'Çay saatinde hafif, katkısız ve keyifli eşleşen seçimler:';
+      } else if (q.includes('diyet') || q.includes('ara öğün') || q.includes('atıştır') || q.includes('tok')) {
+        ids = [404, 121, 141, 854, 519];
+        reply = 'Düşük şeker, yüksek lif ve dengeli kaloriye sahip ara öğün önerilerim:';
+      } else if (q.includes('çocuk') || q.includes('okul') || q.includes('beslenme')) {
+        ids = [21, 529, 123, 322, 404];
+        reply = 'Okul ve beslenme çantası için pratik, doğal ve katkısız seçimler:';
+      } else if (q.includes('akşam') || q.includes('pratik') || q.includes('yemek') || q.includes('çorba') || q.includes('bakliyat')) {
+        ids = [41, 424, 65, 81, 101];
+        reply = 'Akşam yemeği için protein, lif ve sağlıklı yağ dengesi kuran pratik sepet:';
+      } else if (q.includes('alternatif') || q.includes('kırmızı')) {
+        ids = [162, 404, 145, 181, 322];
+        reply = 'Kırmızı (yüksek riskli) ürünlerin yerine günlük rahatlıkla tercih edebileceğiniz **Yeşil** alternatifler:';
+      } else if (q.includes('tuzsuz') || q.includes('sodyum')) {
+        ids = [27, 404, 121, 201, 221];
+        reply = 'Sodyum yükü düşük, doğal baharatlarla lezzetlendirebileceğiniz seçenekler:';
+      } else if (q.includes('omega') || q.includes('yağ')) {
+        ids = [65, 122, 101, 89, 128];
+        reply = 'Kalp dostu doymamış yağ ve omega-3 açısından güçlü ürünler:';
+      } else if (q.includes('içecek')) {
+        ids = [161, 162, 163, 168, 353];
+        reply = 'İlave şeker içermeyen ferah ve günlük içecek önerilerim:';
+      } else if (q.includes('yumurta')) {
+        ids = [61, 89, 2, 84, 302];
+        reply = 'Yumurta ile besin dengesi ve lezzet açısından harika giden ürünler:';
+      } else {
+        // Serbest metin eşleştirme
+        const words = q.split(/\s+/).filter(w => w.length > 2);
+        const scored = PRODUCTS.map(p => {
+          const hay = `${p.name} ${p.cat} ${p.note}`.toLocaleLowerCase('tr-TR');
+          let score = 0;
+          words.forEach(w => { if (hay.includes(w)) score += 3; });
+          if (p.status === 'g') score += 0.4;
+          return { p, score };
+        }).filter(x => x.score >= 3).sort((a, b) => b.score - a.score).slice(0, 5);
+
+        if (scored.length > 0) {
+          ids = scored.map(x => x.p.id);
+          reply = `“${rawQuery}” aramanıza en uygun kiler ürünlerini sıraladım:`;
+        } else {
+          ids = [1, 41, 101, 121, 162];
+          reply = 'Bu soruya doğrudan eşleşen bir terim bulamadım ama dengeli bir **temel kiler başlangıç sepeti** önerdim. İsterseniz “kahvaltı”, “protein”, “şekersiz” gibi kelimelerle tekrar sorabilirsiniz.';
+        }
+      }
+      const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      return { reply, items };
+    }
+
+    const state = {
+      search: '', statuses: new Set(), cat: 'all', sort: 'id', onlyFavs: false,
+      visible: 30, cart: {}, favs: new Set(), selectedDemo: '01', orderNo: 104,
+      activeProductId: null, aiInitialized: false, pdpQty: 1,
+    };
+    try {
+      const c = localStorage.getItem('kilerim_m_cart');
+      const f = localStorage.getItem('kilerim_m_favs');
+      if (c) state.cart = JSON.parse(c) || {};
+      if (f) state.favs = new Set(JSON.parse(f) || []);
+    } catch (_) {}
+    const saveState = () => {
+      try { localStorage.setItem('kilerim_m_cart', JSON.stringify(state.cart)); localStorage.setItem('kilerim_m_favs', JSON.stringify([...state.favs])); } catch (_) {}
+    };
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const trLower = s => String(s).toLocaleLowerCase('tr-TR');
+    const CATS = [...new Set(PRODUCTS.map(p => p.cat))];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function renderCatTabs() {
+      document.getElementById('catTabs').innerHTML = ['all', ...CATS].map(c => {
+        const active = !state.activeProductId && state.cat === c && !state.onlyFavs;
+        return `<button type="button" class="cat-tab ${active ? 'active' : ''}" data-tcat="${esc(c)}">${c === 'all' ? 'Tümü' : esc(c)}</button>`;
+      }).join('');
+    }
+    function renderSidebarCats() {
+      const counts = {};
+      PRODUCTS.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+      document.getElementById('sidebarCategories').innerHTML = ['all', ...CATS].map(c => `
+        <button type="button" class="side-cat-btn ${state.cat === c ? 'active' : ''}" data-scat="${esc(c)}">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px">${c === 'all' ? 'Tüm Kategoriler' : esc(c)}</span>
+          <span style="font-size:11px;color:#9CA3AF">${c === 'all' ? PRODUCTS.length : counts[c]}</span>
+        </button>`).join('');
+    }
+
+    function getFiltered() {
+      const q = trLower(state.search.trim());
+      let list = PRODUCTS.filter(p => {
+        if (state.onlyFavs && !state.favs.has(p.id)) return false;
+        if (state.cat !== 'all' && p.cat !== state.cat) return false;
+        if (state.statuses.size > 0 && !state.statuses.has(p.status)) return false;
+        if (q && !trLower(`${p.id} ${p.name} ${p.cat} ${p.note}`).includes(q)) return false;
+        return true;
+      });
+      if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'tr-TR'));
+      else if (state.sort === 'green-first') list.sort((a, b) => ({g:0,y:1,r:2}[a.status] - {g:0,y:1,r:2}[b.status]) || a.id - b.id);
+      else if (state.sort === 'red-first') list.sort((a, b) => ({r:0,y:1,g:2}[a.status] - {r:0,y:1,g:2}[b.status]) || a.id - b.id);
+      else if (state.sort === 'protein') list.sort((a, b) => b.nutr.prot - a.nutr.prot);
+      else if (state.sort === 'sugar-low') list.sort((a, b) => a.nutr.sugar - b.nutr.sugar);
+      else list.sort((a, b) => a.id - b.id);
+      return list;
+    }
+
+    function renderProducts() {
+      renderCatTabs(); renderSidebarCats();
+      document.querySelectorAll('.q-pill[data-qs]').forEach(btn => {
+        const s = btn.dataset.qs;
+        const active = (s === 'all' && state.statuses.size === 0) || (state.statuses.size === 1 && state.statuses.has(s));
+        btn.className = 'q-pill ' + (active ? `active-${s}` : (s === 'all' ? '' : s));
+      });
+      document.querySelectorAll('.status-chk').forEach(ch => { ch.checked = state.statuses.has(ch.value); });
+
+      const fb = document.getElementById('favBadge');
+      fb.textContent = state.favs.size;
+      fb.classList.toggle('hidden', state.favs.size === 0);
+
+      const list = getFiltered();
+      let g = 0, y = 0, r = 0;
+      list.forEach(p => { if (p.status === 'g') g++; else if (p.status === 'y') y++; else r++; });
+      document.getElementById('cntG').textContent = g;
+      document.getElementById('cntY').textContent = y;
+      document.getElementById('cntR').textContent = r;
+      const tot = list.length || 1;
+      document.getElementById('miniBarG').style.width = `${(g / tot) * 100}%`;
+      document.getElementById('miniBarY').style.width = `${(y / tot) * 100}%`;
+      document.getElementById('miniBarR').style.width = `${(r / tot) * 100}%`;
+
+      document.getElementById('resultTitle').textContent = state.onlyFavs ? 'Favorilerim' : (state.cat === 'all' ? 'Tüm Ürünler' : state.cat);
+      document.getElementById('resultCount').textContent = `(${list.length} ürün)`;
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const more = document.getElementById('loadMoreWrap');
+      if (list.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); more.classList.add('hidden'); return; }
+      empty.classList.add('hidden');
+
+      const slice = list.slice(0, state.visible);
+      grid.innerHTML = slice.map(p => {
+        const m = META[p.status], qty = state.cart[p.id] || 0, fav = state.favs.has(p.id);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-thumb" data-open="${p.id}">
+                <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" />
+                <span class="status-tag ${m.cls}">${m.text}</span>
+                <span class="code-tag">#${String(p.id).padStart(3,'0')}</span>
+                <span class="gram-tag">${esc(p.gram)}</span>
+                <button type="button" class="fav-btn ${fav ? 'is-fav' : ''}" data-fav="${p.id}" aria-label="Favorile">${fav ? '♥' : '♡'}</button>
+              </div>
+              <div class="card-body" data-open="${p.id}">
+                <div class="card-cat">${esc(p.cat)}</div>
+                <h3 class="card-name">${esc(p.name)}</h3>
+                <div class="card-macros">
+                  <span class="macro-chip">${p.nutr.kcal} kcal</span>
+                  <span class="macro-chip">Şeker ${p.nutr.sugar}g</span>
+                  <span class="macro-chip">Pro ${p.nutr.prot}g</span>
+                </div>
+                <p class="card-note" title="${esc(p.note)}">${esc(p.note)}</p>
+              </div>
+            </div>
+            <div class="card-foot">
+              ${qty === 0
+                ? `<button type="button" class="add-btn" data-add="${p.id}">Sepete Ekle</button>`
+                : `<div class="stepper"><button type="button" data-dec="${p.id}">−</button><span>${qty}</span><button type="button" data-inc="${p.id}">+</button></div>`}
+            </div>
+          </article>`;
+      }).join('');
+
+      if (list.length > state.visible) {
+        more.classList.remove('hidden');
+        document.getElementById('loadMoreHint').textContent = `${slice.length} / ${list.length} ürün gösteriliyor`;
+      } else more.classList.add('hidden');
+    }
+
+    // Tam Ürün Detay Sayfası (PDP)
+    function openProductPage(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      state.activeProductId = id;
+      state.pdpQty = 1;
+      document.getElementById('catalogView').classList.add('hidden');
+      const pdp = document.getElementById('pdpView');
+      pdp.classList.remove('hidden');
+      const m = META[p.status], n = p.nutr, fav = state.favs.has(p.id);
+      const macroSum = (n.carb + n.fat + n.prot) || 1;
+      const cPct = Math.round((n.carb / macroSum) * 100);
+      const fPct = Math.round((n.fat / macroSum) * 100);
+      const pPct = Math.max(0, 100 - cPct - fPct);
+      const pairings = getPairings(p);
+
+      pdp.innerHTML = `
+        <div class="breadcrumb">
+          <button type="button" class="back-btn" id="pdpBackBtn">← Mağazaya Dön</button>
+          <span>/</span>
+          <button type="button" class="link-btn" style="font-size:12px" id="pdpCatCrumb">${esc(p.cat)}</button>
+          <span>/</span>
+          <span style="color:var(--ink);font-weight:600">${esc(p.name)}</span>
+        </div>
+
+        <div class="pdp-card">
+          <div class="pdp-media">
+            <img src="${p.img}" alt="${esc(p.name)}" />
+            <span class="status-tag ${m.cls}" style="font-size:12px;padding:4px 10px">${m.text}</span>
+            <span class="code-tag" style="font-size:11px;padding:3px 8px">#${String(p.id).padStart(3,'0')}</span>
+          </div>
+
+          <div class="pdp-info">
+            <div style="font-size:12px;font-weight:700;color:var(--forest);text-transform:uppercase;letter-spacing:0.04em">${esc(p.cat)} · Net ${esc(p.gram)}</div>
+            <h1>${esc(p.name)}</h1>
+
+            <div class="pdp-meta-row">
+              <span class="pill ${m.pill}"><span class="dot" style="background:${m.color}"></span>${m.long}</span>
+              <span class="q-pill" style="border-color:var(--line)">Enerji: <strong>${n.kcal} kcal</strong> / 100g</span>
+            </div>
+
+            <div class="pdp-note">
+              <strong style="display:block;font-size:11px;text-transform:uppercase;color:var(--forest);margin-bottom:4px">V2.0 İçerik Değerlendirmesi</strong>
+              ${esc(p.note)}
+            </div>
+
+            <div class="pdp-actions">
+              <div class="qty-box">
+                <button type="button" id="pdpDec">−</button>
+                <span id="pdpQtyVal">1</span>
+                <button type="button" id="pdpInc">+</button>
+              </div>
+              <button type="button" id="pdpAddBtn" class="btn-primary" style="flex:1;min-width:160px">Sepete Ekle</button>
+              <button type="button" id="pdpFavBtn" class="btn-outline">${fav ? '♥ Favoride' : '♡ Favorile'}</button>
+            </div>
+
+            <div class="nutr-box">
+              <div class="nutr-head">
+                <span>Besin Değerleri (100 g / 100 ml için)</span>
+                <span style="font-weight:500;font-size:11px">Yaklaşık referans değerler</span>
+              </div>
+              <div class="nutr-grid">
+                <div class="nutr-cell"><div class="nutr-label">Enerji</div><div class="nutr-val">${n.kcal} kcal</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Karbonhidrat</div><div class="nutr-val">${n.carb} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Şeker</div><div class="nutr-val" style="color:${n.sugar > 12 ? 'var(--risk)' : 'inherit'}">${n.sugar} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Yağ</div><div class="nutr-val">${n.fat} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Doymuş Yağ</div><div class="nutr-val">${n.sat} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Protein</div><div class="nutr-val" style="color:var(--ok-dark)">${n.prot} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Lif</div><div class="nutr-val">${n.fiber} g</div></div>
+                <div class="nutr-cell"><div class="nutr-label">Tuz</div><div class="nutr-val" style="color:${n.salt > 1.5 ? 'var(--risk)' : 'inherit'}">${n.salt} g</div></div>
+              </div>
+              <div class="nutr-bar-wrap">
+                <div style="font-size:11px;font-weight:700;color:var(--ink)">Makro Besin Dağılımı</div>
+                <div class="nutr-bar">
+                  <div style="width:${cPct}%;background:#F27A1A"></div>
+                  <div style="width:${fPct}%;background:#EAB308"></div>
+                  <div style="width:${pPct}%;background:#0F9D58"></div>
+                </div>
+                <div class="nutr-legend">
+                  <span><span class="dot" style="background:#F27A1A;margin-right:4px"></span>Karbonhidrat %${cPct}</span>
+                  <span><span class="dot" style="background:#EAB308;margin-right:4px"></span>Yağ %${fPct}</span>
+                  <span><span class="dot" style="background:#0F9D58;margin-right:4px"></span>Protein %${pPct}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-section">
+          <div class="pair-head">
+            <h2><span class="ai-tag">KilerAsistan</span> Birlikte İyi Gidebilecekler</h2>
+            <button type="button" id="pdpAddAllPairs" class="btn-forest">Hepsini Sepete Ekle (+${pairings.length})</button>
+          </div>
+          <div class="pair-grid">
+            ${pairings.map(({ p: item, reason }) => `
+              <div class="pair-card">
+                <div>
+                  <img src="${item.img}" alt="${esc(item.name)}" data-open="${item.id}" />
+                  <div class="pair-body">
+                    <div class="pair-reason">✦ ${esc(reason)}</div>
+                    <div class="pair-name" data-open="${item.id}">${esc(item.name)}</div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(item.gram)} · ${META[item.status].text}</div>
+                  </div>
+                </div>
+                <div style="padding:0 9px 9px">
+                  <button type="button" class="add-btn" style="height:30px;font-size:11.5px" data-pair-add="${item.id}">+ Sepete Ekle</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      renderCatTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('pdpBackBtn').onclick = closeProductPage;
+      document.getElementById('pdpCatCrumb').onclick = () => { state.cat = p.cat; closeProductPage(); };
+      document.getElementById('pdpDec').onclick = () => { state.pdpQty = Math.max(1, state.pdpQty - 1); document.getElementById('pdpQtyVal').textContent = state.pdpQty; };
+      document.getElementById('pdpInc').onclick = () => { state.pdpQty += 1; document.getElementById('pdpQtyVal').textContent = state.pdpQty; };
+      document.getElementById('pdpAddBtn').onclick = () => {
+        state.cart[p.id] = (state.cart[p.id] || 0) + state.pdpQty;
+        saveState(); renderCart(); renderProducts();
+        showToast(`${state.pdpQty} adet ${p.name} sepete eklendi`);
+      };
+      document.getElementById('pdpFavBtn').onclick = () => { toggleFav(p.id); openProductPage(p.id); };
+      document.getElementById('pdpAddAllPairs').onclick = () => addManyToCart(pairings.map(x => x.p.id));
+      pdp.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openProductPage(Number(el.dataset.open))));
+      pdp.querySelectorAll('[data-pair-add]').forEach(el => el.addEventListener('click', () => addCart(Number(el.dataset.pairAdd))));
+    }
+
+    function closeProductPage() {
+      state.activeProductId = null;
+      document.getElementById('pdpView').classList.add('hidden');
+      document.getElementById('catalogView').classList.remove('hidden');
+      renderProducts();
+    }
+
+    function toggleFav(id) {
+      if (state.favs.has(id)) { state.favs.delete(id); showToast('Favorilerden çıkarıldı'); }
+      else { state.favs.add(id); showToast('Favorilere eklendi'); }
+      saveState(); renderProducts();
+    }
+    function addCart(id) {
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      saveState(); renderCart(); renderProducts();
+      const p = PRODUCTS.find(x => x.id === id);
+      if (p) showToast(`${p.name} sepete eklendi`);
+    }
+    function addManyToCart(ids) {
+      ids.forEach(id => { state.cart[id] = (state.cart[id] || 0) + 1; });
+      saveState(); renderCart(); renderProducts();
+      showToast(`${ids.length} ürün tek tuşla sepete eklendi`);
+    }
+    function changeQty(id, delta) {
+      const n = (state.cart[id] || 0) + delta;
+      if (n <= 0) delete state.cart[id]; else state.cart[id] = n;
+      saveState(); renderCart(); renderProducts();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(state.cart).map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === Number(id)); return p ? { p, qty } : null;
+      }).filter(Boolean);
+      const total = entries.reduce((s, e) => s + e.qty, 0);
+      document.getElementById('cartBadge').textContent = total;
+      document.getElementById('cartSub').textContent = `${total} ürün`;
+      document.getElementById('checkoutBtn').disabled = total === 0;
+
+      const balWrap = document.getElementById('cartBalanceWrap'), listEl = document.getElementById('cartList');
+      if (entries.length === 0) {
+        balWrap.classList.add('hidden');
+        listEl.innerHTML = `<div style="text-align:center;padding:56px 12px;font-size:12.5px;color:var(--muted)">Sepetiniz boş. Ürün ekleyerek veya KilerAsistan’dan öneri alarak doldurabilirsiniz.</div>`;
+        return;
+      }
+      let g = 0, y = 0, r = 0;
+      entries.forEach(({ p, qty }) => { if (p.status === 'g') g += qty; else if (p.status === 'y') y += qty; else r += qty; });
+      const gp = Math.round((g / total) * 100), yp = Math.round((y / total) * 100), rp = Math.max(0, 100 - gp - yp);
+      balWrap.classList.remove('hidden');
+      document.getElementById('cBarG').style.width = `${gp}%`;
+      document.getElementById('cBarY').style.width = `${yp}%`;
+      document.getElementById('cBarR').style.width = `${rp}%`;
+      document.getElementById('cartBalText').textContent = `%${gp} Yeşil · %${yp} Sarı · %${rp} Kırmızı`;
+      const wm = document.getElementById('cartWarnMsg');
+      if (r > 0) { wm.textContent = `Sepetinizde ${r} adet yüksek riskli (Kırmızı) ürün bulunuyor.`; wm.classList.remove('hidden'); }
+      else wm.classList.add('hidden');
+
+      listEl.innerHTML = entries.map(({ p, qty }) => {
+        const m = META[p.status];
+        return `<div class="cart-row">
+          <img src="${p.img}" alt="${esc(p.name)}" />
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div>
+            <div style="font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:2px"><span class="dot" style="width:7px;height:7px;background:${m.color}"></span>${m.text} · ${esc(p.gram)}</div>
+          </div>
+          <div class="stepper" style="width:82px;height:28px;border-color:var(--line)">
+            <button type="button" data-c-dec="${p.id}" style="background:#F5F6F7;color:var(--ink);width:26px">−</button>
+            <span style="font-size:12px">${qty}</span>
+            <button type="button" data-c-inc="${p.id}" style="background:#F5F6F7;color:var(--ink);width:26px">+</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // KilerAsistan UI
+    function shufflePrompts() {
+      const pool = [...AI_PROMPT_POOL].sort(() => Math.random() - 0.5).slice(0, 4);
+      document.getElementById('aiChips').innerHTML = pool.map(q =>
+        `<button type="button" class="ai-chip" data-ask="${esc(q)}">${esc(q)}</button>`
+      ).join('');
+    }
+    function appendAiMessage(html, cls) {
+      const box = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = `msg ${cls}`;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function handleAiQuery(query) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
+      appendAiMessage(esc(trimmed), 'msg-user');
+      const { reply, items } = askKilerAsistan(trimmed);
+      const formattedReply = esc(reply).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      const recIds = items.map(x => x.id).join(',');
+      const html = `
+        <div>${formattedReply}</div>
+        <div class="ai-rec-list">
+          ${items.map(p => `
+            <div class="ai-rec-item">
+              <img src="${p.img}" alt="${esc(p.name)}" data-ai-open="${p.id}" />
+              <div class="ai-rec-info">
+                <div class="ai-rec-name" data-ai-open="${p.id}">${esc(p.name)}</div>
+                <div class="ai-rec-sub"><span class="dot" style="width:7px;height:7px;background:${META[p.status].color}"></span>${META[p.status].text} · ${esc(p.gram)} · ${p.nutr.prot}g pro</div>
+              </div>
+              <button type="button" class="ai-mini-add" data-ai-add="${p.id}">+ Ekle</button>
+            </div>`).join('')}
+        </div>
+        <button type="button" class="ai-add-all" data-ai-add-all="${recIds}">Tüm Önerileri Tek Tuşla Sepete Ekle (${items.length})</button>`;
+      appendAiMessage(html, 'msg-ai');
+    }
+    function openAi() {
+      shufflePrompts(); // Her açılışta farklı sorular çıkar!
+      if (!state.aiInitialized) {
+        state.aiInitialized = true;
+        appendAiMessage('Merhaba! Ben <strong>KilerAsistan</strong>. Ne aradığınızı yazın ya da yukarıdaki sorulardan birini seçin; size en uygun ürünleri seçip tek tuşla sepetinize ekleyeyim.', 'msg-ai');
+      }
+      document.getElementById('aiBackdrop').classList.remove('hidden');
+      document.getElementById('aiDrawer').classList.add('open');
+    }
+    function closeAi() {
+      document.getElementById('aiBackdrop').classList.add('hidden');
+      document.getElementById('aiDrawer').classList.remove('open');
+    }
+
+    function renderDemo(code, animate = false) {
+      if (code) state.selectedDemo = code;
+      const item = DEMO_ITEMS.find(x => x.code === state.selectedDemo) || DEMO_ITEMS[0];
+      document.getElementById('demoList').innerHTML = DEMO_ITEMS.map(d => `
+        <button type="button" class="demo-item-btn ${d.code === item.code ? 'active' : ''}" data-demo="${d.code}">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span style="font-family:monospace;font-size:10px;color:#888;margin-right:4px">${d.code}</span>${esc(d.name)}</span>
+          <span class="dot" style="background:${d.status === 'g' ? 'var(--ok)' : 'var(--risk)'}"></span>
+        </button>`).join('');
+      document.getElementById('demoCodeBadge').textContent = `KOD: ${item.code}`;
+      const laser = document.getElementById('demoScanLine'), card = document.getElementById('demoResultCard');
+      const show = () => {
+        laser.classList.add('hidden');
+        const safe = item.status === 'g', img = getProductImg(item.name, item.cat);
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <img src="${img}" alt="${esc(item.name)}" style="width:48px;height:48px;border-radius:7px;object-fit:cover;flex-shrink:0" />
+            <div>
+              <span class="status-tag ${safe ? 'st-g' : 'st-r'}" style="position:static;display:inline-block;margin-bottom:3px">${esc(item.label)}</span>
+              <div style="font-weight:700;font-size:13px">${esc(item.name)}</div>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;color:#555">${esc(item.desc)}</p>
+          ${item.alt ? `<div style="background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-dark);padding:8px 10px;border-radius:6px;font-size:11px"><strong>Sağlıklı Alternatif:</strong> ${esc(item.alt)}</div>` : ''}`;
+      };
+      if (animate) {
+        laser.classList.remove('hidden');
+        card.innerHTML = `<div style="text-align:center;padding:22px 0;color:#777">Ürün kodu sorgulanıyor…</div>`;
+        setTimeout(show, 420);
+      } else show();
+    }
+
+    function openInfo(type) {
+      const t = document.getElementById('infoTitle'), b = document.getElementById('infoBody');
+      if (type === 'guide') {
+        t.textContent = 'DSÖ-Esintili V2.0 Filtre Kuralları';
+        b.innerHTML = `
+          <p style="margin-top:0;color:#555">DSÖ’nün serbest şeker, doymuş yağ, trans yağ ve tuzla ilgili hedefleri temel alınır; içerik, işlenme biçimi ve porsiyon birlikte değerlendirilir.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0">
+            <div style="padding:12px;border-radius:8px;background:var(--ok-bg);border:1px solid var(--ok-border)"><strong style="color:var(--ok-dark);display:block;margin-bottom:4px">Yeşil · Günlük</strong>Sade veya az işlenmiş; ilave şeker ve tuz yükü düşük ürünler.</div>
+            <div style="padding:12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border)"><strong style="color:var(--warn-dark);display:block;margin-bottom:4px">Sarı · Dikkat</strong>Peynir, zeytin, bal, pekmez ve kuru meyve gibi miktar kontrolü gerektiren ürünler.</div>
+            <div style="padding:12px;border-radius:8px;background:var(--risk-bg);border:1px solid var(--risk-border)"><strong style="color:var(--risk-dark);display:block;margin-bottom:4px">Kırmızı · Riskli</strong>Yüksek serbest şeker, sodyum, doymuş/trans yağ veya işlenmiş et içeren ürünler.</div>
+          </div>`;
+      } else {
+        t.textContent = 'Kilerim Mağaza — Sistem Mimarisi & Ekip';
+        b.innerHTML = `
+          <p style="margin-top:0;color:#555">Sırasız, karekod ve sesli komut destekli hibrit mahalle kileri modeli: müşteri telefonu ve teslimat penceresiyle düşük maliyetli çalışır.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0;font-size:12px">
+            <div style="padding:10px;border:1px solid var(--line);border-radius:8px"><strong>1. Kullanıcı Katmanı</strong><div style="color:#666;margin-top:2px">Mobil kamera (QR) &amp; sesli komut</div></div>
+            <div style="padding:10px;border:1px solid var(--line);border-radius:8px"><strong>2. İçerik Analiz Motoru</strong><div style="color:#666;margin-top:2px">DSÖ kriterli Python veri tabanı</div></div>
+            <div style="padding:10px;border:1px solid var(--line);border-radius:8px"><strong>3. Sipariş Paneli</strong><div style="color:#666;margin-top:2px">Arka plan hazırlık ekranı</div></div>
+            <div style="padding:10px;border:1px solid var(--line);border-radius:8px"><strong>4. Hibrit Teslimat</strong><div style="color:#666;margin-top:2px">Kuyruksuz teslimat penceresi</div></div>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:10px;font-size:12px">
+            <strong>Görev Dağılımı:</strong> Proje Lideri / Koordinatör • Yazılım &amp; Sistem Sorumlusu • Veri &amp; İçerik Analiz Sorumlusu • Tasarım, Lojistik &amp; İkram Sorumlusu.
+          </div>`;
+      }
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts(); renderCart(); renderDemo('01', false);
+
+      const si = document.getElementById('searchInput'), cs = document.getElementById('clearSearchBtn');
+      si.addEventListener('input', () => {
+        if (state.activeProductId) closeProductPage();
+        state.search = si.value; state.visible = 30;
+        cs.classList.toggle('show', !!state.search); renderProducts();
+      });
+      cs.addEventListener('click', () => { si.value = ''; state.search = ''; cs.classList.remove('show'); renderProducts(); });
+
+      const resetAll = () => {
+        state.search = ''; si.value = ''; cs.classList.remove('show');
+        state.cat = 'all'; state.onlyFavs = false; state.statuses.clear(); state.sort = 'id'; state.visible = 30;
+        document.getElementById('sortSelect').value = 'id';
+        closeProductPage();
+      };
+      document.getElementById('logoReset').addEventListener('click', e => { e.preventDefault(); resetAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.getElementById('clearAllFilters').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      document.getElementById('catTabs').addEventListener('click', e => {
+        const b = e.target.closest('button[data-tcat]'); if (b) { state.cat = b.dataset.tcat; state.onlyFavs = false; state.visible = 30; closeProductPage(); }
+      });
+      document.getElementById('sidebarCategories').addEventListener('click', e => {
+        const b = e.target.closest('button[data-scat]'); if (b) { state.cat = b.dataset.scat; state.onlyFavs = false; state.visible = 30; renderProducts(); }
+      });
+      document.querySelectorAll('.q-pill[data-qs]').forEach(btn => btn.addEventListener('click', () => {
+        const s = btn.dataset.qs; state.statuses.clear(); if (s !== 'all') state.statuses.add(s); state.visible = 30; renderProducts();
+      }));
+      document.querySelectorAll('.status-chk').forEach(ch => ch.addEventListener('change', () => {
+        if (ch.checked) state.statuses.add(ch.value); else state.statuses.delete(ch.value); state.visible = 30; renderProducts();
+      }));
+      document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderProducts(); });
+      document.getElementById('favToggleBtn').addEventListener('click', () => { state.onlyFavs = !state.onlyFavs; state.visible = 30; closeProductPage(); });
+      document.getElementById('loadMoreBtn').addEventListener('click', () => { state.visible += 30; renderProducts(); });
+
+      document.getElementById('productGrid').addEventListener('click', e => {
+        const f = e.target.closest('[data-fav]'); if (f) { e.stopPropagation(); toggleFav(Number(f.dataset.fav)); return; }
+        const a = e.target.closest('[data-add]'); if (a) { addCart(Number(a.dataset.add)); return; }
+        const inc = e.target.closest('[data-inc]'); if (inc) { changeQty(Number(inc.dataset.inc), 1); return; }
+        const dec = e.target.closest('[data-dec]'); if (dec) { changeQty(Number(dec.dataset.dec), -1); return; }
+        const op = e.target.closest('[data-open]'); if (op) openProductPage(Number(op.dataset.open));
+      });
+
+      // KilerAsistan Events
+      ['openAiBtn', 'aiFab', 'quickAiBtn', 'sidebarAiBtn'].forEach(id => document.getElementById(id).addEventListener('click', openAi));
+      document.getElementById('closeAiBtn').addEventListener('click', closeAi);
+      document.getElementById('aiBackdrop').addEventListener('click', closeAi);
+      document.getElementById('refreshAiPrompts').addEventListener('click', shufflePrompts);
+      document.getElementById('aiChips').addEventListener('click', e => {
+        const c = e.target.closest('[data-ask]'); if (c) handleAiQuery(c.dataset.ask);
+      });
+      document.getElementById('aiForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('aiInput');
+        handleAiQuery(inp.value); inp.value = '';
+      });
+      document.getElementById('aiMessages').addEventListener('click', e => {
+        const one = e.target.closest('[data-ai-add]'); if (one) { addCart(Number(one.dataset.aiAdd)); return; }
+        const all = e.target.closest('[data-ai-add-all]'); if (all) { addManyToCart(all.dataset.aiAddAll.split(',').map(Number)); return; }
+        const op = e.target.closest('[data-ai-open]'); if (op) { closeAi(); openProductPage(Number(op.dataset.aiOpen)); }
+      });
+
+      // Karekod Demo
+      const openDemo = () => { document.getElementById('demoModal').classList.remove('hidden'); renderDemo(state.selectedDemo, false); };
+      ['openDemoBtn','openDemoTop','sidebarDemoBtn'].forEach(id => document.getElementById(id).addEventListener('click', openDemo));
+      document.getElementById('closeDemoModal').addEventListener('click', () => document.getElementById('demoModal').classList.add('hidden'));
+      document.getElementById('demoModal').addEventListener('click', e => { if (e.target.id === 'demoModal') e.target.classList.add('hidden'); });
+      document.getElementById('demoList').addEventListener('click', e => { const b = e.target.closest('[data-demo]'); if (b) renderDemo(b.dataset.demo, true); });
+      document.getElementById('randomScanBtn').addEventListener('click', () => {
+        const pool = DEMO_ITEMS.filter(d => d.code !== state.selectedDemo);
+        renderDemo(pool[Math.floor(Math.random() * pool.length)].code, true);
+      });
+      document.getElementById('voiceBtn').addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const msg = document.getElementById('voiceMsg');
+        if (!SR) {
+          const p = DEMO_ITEMS[Math.floor(Math.random() * DEMO_ITEMS.length)];
+          msg.textContent = `Simüle edilen komut: “${p.name}”`; renderDemo(p.code, true); return;
+        }
+        try {
+          const rec = new SR(); rec.lang = 'tr-TR'; msg.textContent = 'Dinleniyor… Bir ürün adı söyleyin.';
+          rec.onresult = ev => {
+            const tr = ev.results[0][0].transcript; msg.textContent = `Algılanan: “${tr}”`;
+            const t = trLower(tr);
+            const hit = DEMO_ITEMS.find(d => trLower(d.name).includes(t) || t.split(' ').some(w => w.length > 3 && trLower(d.name).includes(w)));
+            if (hit) renderDemo(hit.code, true);
+          };
+          rec.onerror = () => { msg.textContent = 'Mikrofon erişilemedi; listeden ürün seçebilirsiniz.'; };
+          rec.start();
+        } catch (_) { msg.textContent = 'Sesli komut başlatılamadı.'; }
+      });
+
+      document.getElementById('openGuideTop').addEventListener('click', () => openInfo('guide'));
+      document.getElementById('sidebarGuideBtn').addEventListener('click', () => openInfo('guide'));
+      document.getElementById('openAboutTop').addEventListener('click', () => openInfo('about'));
+      document.getElementById('closeInfoModal').addEventListener('click', () => document.getElementById('infoModal').classList.add('hidden'));
+      document.getElementById('infoModal').addEventListener('click', e => { if (e.target.id === 'infoModal') e.target.classList.add('hidden'); });
+
+      document.getElementById('mobileFilterBtn').addEventListener('click', () => {
+        document.getElementById('mobileCatBody').innerHTML = ['all', ...CATS].map(c =>
+          `<button type="button" class="side-cat-btn ${state.cat === c ? 'active' : ''}" data-mcat="${esc(c)}">${c === 'all' ? 'Tüm Kategoriler' : esc(c)}</button>`
+        ).join('');
+        document.getElementById('mobileCatModal').classList.remove('hidden');
+      });
+      document.getElementById('closeMobileCat').addEventListener('click', () => document.getElementById('mobileCatModal').classList.add('hidden'));
+      document.getElementById('mobileCatBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-mcat]'); if (b) { state.cat = b.dataset.mcat; state.onlyFavs = false; state.visible = 30; renderProducts(); document.getElementById('mobileCatModal').classList.add('hidden'); }
+      });
+
+      const openCart = () => { document.getElementById('cartBackdrop').classList.remove('hidden'); document.getElementById('cartDrawer').classList.add('open'); };
+      const closeCart = () => { document.getElementById('cartBackdrop').classList.add('hidden'); document.getElementById('cartDrawer').classList.remove('open'); };
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+      document.getElementById('cartList').addEventListener('click', e => {
+        const d = e.target.closest('[data-c-dec]'), i = e.target.closest('[data-c-inc]');
+        if (d) changeQty(Number(d.dataset.cDec), -1);
+        if (i) changeQty(Number(i.dataset.cInc), 1);
+      });
+      document.getElementById('clearCartBtn').addEventListener('click', () => { state.cart = {}; saveState(); renderCart(); renderProducts(); });
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const cnt = Object.values(state.cart).reduce((a, b) => a + b, 0); if (!cnt) return;
+        state.orderNo++;
+        document.getElementById('orderNo').textContent = `KM-${state.orderNo}`;
+        document.getElementById('orderNote').textContent = `${cnt} ürün hazırlık paneline iletildi.`;
+        state.cart = {}; saveState(); renderCart(); renderProducts(); closeCart();
+        document.getElementById('orderModal').classList.remove('hidden');
+      });
+      document.getElementById('closeOrderModal').addEventListener('click', () => document.getElementById('orderModal').classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
